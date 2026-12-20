@@ -119,10 +119,10 @@ try {
     )
       issues.push('Unexpected request')
   })
-  await page.goto(url, { waitUntil: 'networkidle' })
+  await page.goto(url + 'studio', { waitUntil: 'networkidle' })
   // Reader used by this test only, never shipped with QUBI.
   await page.addScriptTag({ path: 'node_modules/jsqr/dist/jsQR.js' })
-  for (const w of [320, 390, 768, 920, 1024, 1366, 1440]) {
+  for (const w of [320, 375, 390, 768, 920, 1024, 1366, 1440]) {
     await page.setViewportSize({ width: w, height: 850 })
     for (const kind of new Set(examples.map((row) => row[0]))) {
       await choose(page, kind)
@@ -138,9 +138,18 @@ try {
   await page.keyboard.press('Escape')
   assert.equal(await page.locator('dialog').count(), 0)
   await choose(page, 'url')
+  await page.evaluate(() => {
+    window.previewStates = []
+    const badge = document.querySelector('[data-state]')
+    new MutationObserver(() => window.previewStates.push(badge.dataset.state)).observe(badge, {
+      attributes: true,
+      attributeFilter: ['data-state'],
+    })
+  })
   await page.fill('#field-url', 'ftp://example.org')
   await submit(page)
   await page.locator('.error').waitFor()
+  assert.deepEqual(await page.evaluate(() => window.previewStates), ['busy', 'invalid'])
   assert.equal(await page.locator('.code').count(), 0)
   await page.evaluate(() => document.fonts.ready)
   await page.context().setOffline(true)
@@ -155,12 +164,16 @@ try {
     assert.equal(await page.locator('.formats button:disabled').count(), 2)
     const size = [512, 1024, 2048][i % 3]
     await page.selectOption('.resolution select', String(size))
+    await page.getByText('PNG · ' + size + ' px sélectionnés.').waitFor()
     await submit(page)
     await page.locator('.code').waitFor()
+    await page.locator('[data-state=ready]').waitFor()
     const source = await page.locator('.code').getAttribute('src')
     const svg = await exportData(page, 'SVG', 'qubi-' + kind + '-m.svg')
+    await page.getByText('Téléchargement SVG demandé au navigateur.').waitFor()
     assert.equal(svg.toString(), decodeURIComponent(source.split(',')[1]))
     const png = await exportData(page, 'PNG', 'qubi-' + kind + '-m-' + size + 'px.png')
+    await page.getByText('Téléchargement PNG demandé au navigateur.').waitFor()
     for (const [format, uri] of [
       ['preview', source],
       ['svg', 'data:image/svg+xml;base64,' + svg.toString('base64')],
@@ -185,6 +198,7 @@ try {
   await submit(page)
   await page.locator('.code').waitFor()
   await page.locator('input[value=L]').check()
+  await page.locator('[data-state=modified]').waitFor()
   assert.equal(await page.locator('.code').count(), 0)
   assert.equal(await page.locator('.formats button:disabled').count(), 2)
   assert.deepEqual(
@@ -195,7 +209,7 @@ try {
   console.log(
     'Chrome',
     browser.version(),
-    '· 30 décodages hors ligne, 49 contrôles de largeur, aucun incident console ou réseau observé.',
+    '· 30 décodages hors ligne, 56 contrôles de largeur, aucun incident console ou réseau observé.',
   )
 } finally {
   await browser?.close()

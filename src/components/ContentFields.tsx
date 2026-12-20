@@ -53,7 +53,11 @@ export function ContentFields({ data, issues, update }: Props) {
           )}
         </div>
         {help && (
-          <p id={id + '-message'} className={error ? 'error' : 'hint'}>
+          <p
+            role={error ? 'alert' : undefined}
+            id={id + '-message'}
+            className={error ? 'error' : 'hint'}
+          >
             {error && <AlertCircle />}
             {help}
           </p>
@@ -65,15 +69,15 @@ export function ContentFields({ data, issues, update }: Props) {
     field('phone', 'Numéro de téléphone', '+33 6 12 34 56 78', { type: 'tel', optional })
   const email = (optional = false) =>
     field('email', 'Adresse e-mail', 'bonjour@example.com', { type: 'email', optional })
-  const message = field('message', 'Message', 'Votre message…', { optional: true, lines: 3 })
+  const message = field('message', 'Message', 'Ton message…', { optional: true, lines: 3 })
   switch (data.kind) {
     case 'url':
       return field('url', 'Adresse URL', 'https://exemple.fr', {
         type: 'url',
-        hint: 'Utilisez un lien commençant par https:// ou http://.',
+        hint: 'Utilise un lien commençant par https:// ou http://.',
       })
     case 'text':
-      return field('text', 'Texte', 'Écrivez votre texte ici…', {
+      return field('text', 'Texte', 'Écris ton texte ici…', {
         lines: 4,
         hint: 'Les accents, les symboles et les emoji sont acceptés.',
       })
@@ -81,14 +85,14 @@ export function ContentFields({ data, issues, update }: Props) {
       return (
         <>
           {phone()}
-          <p className="hint">Préférez le format international avec l’indicatif du pays.</p>
+          <p className="hint">Préfère le format international avec l’indicatif du pays.</p>
         </>
       )
     case 'email':
       return (
         <>
           {email()}
-          {field('subject', 'Objet', 'Objet de votre e-mail', { optional: true })}
+          {field('subject', 'Objet', 'Objet de ton e-mail', { optional: true })}
           {message}
         </>
       )
@@ -140,7 +144,7 @@ export function ContentFields({ data, issues, update }: Props) {
       return (
         <>
           <p className="hint">
-            Renseignez au moins le nom ou le prénom. Les autres champs sont facultatifs.
+            Renseigne au moins le nom ou le prénom. Les autres champs sont facultatifs.
           </p>
           <div className="pair">
             {field('firstName', 'Prénom', 'Prénom', { optional: true })}

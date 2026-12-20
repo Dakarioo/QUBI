@@ -1,16 +1,5 @@
-import {
-  ArrowRight,
-  Link2,
-  AlignLeft,
-  Mail,
-  Phone,
-  MessageSquare,
-  Wifi,
-  ContactRound,
-  CircleHelp,
-  AlertCircle,
-  LoaderCircle,
-} from 'lucide-react'
+import { ArrowRight, CircleHelp, AlertCircle, LoaderCircle } from 'lucide-react'
+import { formats } from './formats'
 import {
   kinds,
   levels,
@@ -21,15 +10,6 @@ import {
 } from '../features/qr-generator/model'
 import { ContentFields } from './ContentFields'
 
-const tabs = {
-  url: [Link2, 'URL'],
-  text: [AlignLeft, 'Texte'],
-  email: [Mail, 'E-mail'],
-  phone: [Phone, 'Téléphone'],
-  sms: [MessageSquare, 'SMS'],
-  wifi: [Wifi, 'Wi-Fi'],
-  contact: [ContactRound, 'Contact'],
-} as const
 const labels = { L: 'Faible', M: 'Moyenne', Q: 'Élevée', H: 'Maximale' }
 type Props = {
   draft: Draft
@@ -57,6 +37,8 @@ export function GeneratorForm({
     <form
       autoComplete="off"
       className="panel editor"
+      id="creation"
+      aria-label="Créer un QR code"
       noValidate
       onSubmit={(e) => {
         e.preventDefault()
@@ -69,9 +51,9 @@ export function GeneratorForm({
         </legend>
         <div className="types">
           {kinds.map((k) => {
-            const [Icon, label] = tabs[k]
+            const [Icon, label] = formats[k]
             return (
-              <label className="choice" key={k}>
+              <label className="choice" key={k} title={formats[k][2]}>
                 <input
                   type="radio"
                   name="kind"
@@ -117,7 +99,9 @@ export function GeneratorForm({
             </label>
           ))}
         </div>
-        <p className="hint">Plus le niveau est élevé, mieux le code résiste aux dommages.</p>
+        <p className="hint">
+          Un niveau élevé résiste mieux aux dommages. M convient à la plupart des usages.
+        </p>
       </fieldset>
       {issues.form && (
         <p className="error summary" role="alert" tabIndex={-1}>
@@ -125,7 +109,7 @@ export function GeneratorForm({
           {issues.form}
         </p>
       )}
-      <button type="submit" className="primary" disabled={busy}>
+      <button type="submit" className="primary" aria-busy={busy} disabled={busy}>
         {busy ? (
           <>
             <LoaderCircle />

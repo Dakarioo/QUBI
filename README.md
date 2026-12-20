@@ -6,9 +6,21 @@ Bold QR codes, built to last.
 
 QUBI crée des QR codes statiques dans le navigateur, sans inscription. Par exemple, pour `https://exemple.fr`, le code contient directement cette adresse. Le fichier ne dépend pas de QUBI. La disponibilité du site cible reste indépendante.
 
+## Parcours
+
+| Adresse | Utilisation |
+| --- | --- |
+| `/` | Accueil BOLD, exemples, fonctionnement et sept formats |
+| `/studio` | Créer, vérifier et exporter un code |
+| `/studio?type=wifi` | Ouvrir directement le formulaire Wi-Fi vide |
+| `/faq` | Huit réponses sur l’utilisation des codes statiques |
+| `/privacy` | Génération locale, fichiers, liens et données visibles au scan |
+
+Le billet **QR de démo** de l’accueil ouvre le [dépôt GitHub officiel](https://github.com/Dakarioo/QUBI). Sa destination est fixe. Le Studio démarre avec un aperçu vide.
+
 ## Utilisation
 
-1. Choisissez URL, texte, e-mail, téléphone, SMS, Wi-Fi ou contact vCard.
+1. Ouvrez le QR Studio. Choisissez URL, texte, e-mail, téléphone, SMS, Wi-Fi ou contact vCard.
 2. Remplissez le formulaire. Le niveau de correction M convient aux usages courants.
 3. Cliquez sur **Générer le QR code**. Après une modification, générez à nouveau pour réactiver les téléchargements.
 4. Utilisez PNG à 512, 1 024 ou 2 048 px pour une image, ou SVG pour le vectoriel. Conservez la bordure blanche et testez un exemplaire à sa taille finale avant diffusion.
@@ -26,7 +38,7 @@ npm ci
 npm run dev
 ```
 
-Ouvrez [le générateur local](http://127.0.0.1:5180/) ou le port affiché si 5180 est déjà occupé. Sous PowerShell, `npm.cmd` convient également. Aucun fichier d’environnement, compte, serveur QR, secret ou clé API à configurer.
+Ouvrez [l’accueil](http://127.0.0.1:5180/) ou [le Studio](http://127.0.0.1:5180/studio) ou le port affiché si 5180 est déjà occupé. Sous PowerShell, `npm.cmd` convient également. Aucun fichier d’environnement, compte, serveur QR, secret ou clé API à configurer.
 
 ## Commandes
 
@@ -38,13 +50,18 @@ Ouvrez [le générateur local](http://127.0.0.1:5180/) ou le port affiché si 51
 | `npm run build` | Contrôle les types et compile dans dist |
 | `npm run preview` | Sert localement dist sur le port 4180 par défaut |
 | `npm run test:browser` | Après build, démarre un serveur temporaire sur 4192, teste le rendu et décode les exports avec Chrome et jsQR |
+| `npm run test:experience` | Après build, vérifie les pages, les liens, le clavier et le décodage de la démo sur le port 4193 |
 | `npm run format` | Formate les sources et tests avec Prettier |
 
-Pour reproduire la validation, lancer dans l’ordre `npm test`, `npm run build` et `npm run test:browser`. Ne pas modifier le build pendant ce test. Le canal Playwright par défaut est chrome. La variable facultative QUBI_BROWSER permet de choisir un autre canal Chromium installé. Aucun linter séparé n’est configuré.
+Pour reproduire la validation, lancer dans l’ordre `npm run typecheck`, `npm test`, `npm run build`, `npm run test:browser` et `npm run test:experience`. Ne pas modifier le build pendant ce test. Le canal Playwright par défaut est chrome. La variable facultative QUBI_BROWSER permet de choisir un autre canal Chromium installé. La variable facultative QUBI_TEST_PORT change le port du test de parcours. Aucun linter séparé n’est configuré.
+
+Pour vérifier également Firefox et WebKit, installer leurs binaires de test avec `node node_modules/playwright-core/cli.js install firefox webkit`, puis lancer `npm run test:experience -- chrome firefox webkit`. WebKit sous Windows ne reproduit pas toutes les préférences clavier de Safari.
 
 ## Organisation
 
-- `src/app` orchestre la saisie, la génération et l’invalidation des résultats.
+- `src/app` sélectionne la page, avec des imports différés par route.
+- `src/pages` réunit l’accueil, le Studio et les pages d’information. Le Studio orchestre la saisie et la génération.
+- `scripts/static-pages.mjs` écrit les index de dossiers lors du build. Servir `dist` à la racine d’un domaine avec les index activés. Les chemins absolus supposent cette racine.
 - `src/components` contient les formulaires, l’aide et l’aperçu.
 - `src/features/qr-generator` rassemble le modèle, les encodeurs, la validation, les services de rendu, les exports et les tests unitaires.
 - `src/styles`, `src/assets` et `public` contiennent les ressources de QUBI BOLD.
@@ -58,9 +75,9 @@ Un lecteur, un système d’exploitation ou un gestionnaire de mots de passe peu
 
 ## Documentation
 
-[Architecture](docs/ARCHITECTURE.md) · [Moteur QR](docs/QR_ENGINE.md) · [Formats](docs/ENCODING_FORMATS.md) · [BOLD V2](docs/DESIGN_INTEGRATION.md) · [Rapport de phase](reports/PHASE_01_REPORT.md)
+[Architecture](docs/ARCHITECTURE.md) · [Moteur QR](docs/QR_ENGINE.md) · [Formats](docs/ENCODING_FORMATS.md) · [BOLD V2](docs/DESIGN_INTEGRATION.md) · [Système de design](docs/DESIGN_SYSTEM.md) · [Phase 01](reports/PHASE_01_REPORT.md) · [Phase 02](reports/PHASE_02_REPORT.md)
 
-La [feuille de route](docs/ROADMAP.md) réserve l’interface complète, la personnalisation, la bibliothèque, le déploiement et les services dynamiques aux prochaines phases.
+La [feuille de route](docs/ROADMAP.md) réserve la personnalisation, la bibliothèque, le déploiement et les services dynamiques aux prochaines phases.
 
 ## Licences
 

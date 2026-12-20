@@ -1,0 +1,61 @@
+import { Questions } from '../components/Questions'
+import { Action } from '../components/Site'
+import { ShieldCheck } from 'lucide-react'
+
+export function FAQ() {
+  return (
+    <div className="wrap info faqPage">
+      <div>
+        <h1>
+          Questions
+          <br />
+          <span className="marked">fréquentes.</span>
+        </h1>
+        <p>Les réponses utiles avant de créer, partager et imprimer ton QR code.</p>
+        <Action />
+      </div>
+      <Questions />
+    </div>
+  )
+}
+export function Privacy() {
+  return (
+    <article className="wrap info privacyPage">
+      <div>
+        <h1>
+          Ta vie
+          <br /> <span className="marked">privée.</span>
+        </h1>
+        <p>Le contenu de ton QR code reste sur ton appareil pendant sa création.</p>
+        <div className="privacyArt" aria-hidden="true">
+          <ShieldCheck />
+        </div>
+      </div>
+      <div className="privacyCopy">
+        <h2>Dans ton navigateur</h2>
+        <p>
+          Le Studio encode tes données et crée les fichiers PNG et SVG sur ton appareil. Aucun compte
+          n’est nécessaire. Les champs ne sont envoyés à aucun serveur de génération.
+        </p>
+        <h2>Ce qui reste sur ton appareil</h2>
+        <p>
+          QUBI ne crée pas d’historique et n’enregistre pas tes mots de passe Wi-Fi. Les fichiers
+          téléchargés restent là où tu les as sauvegardés. Ton navigateur et ton gestionnaire de mots de
+          passe ont leurs propres réglages.
+        </p>
+        <h2>Ce qu’un scan révèle</h2>
+        <p>
+          Toute personne qui scanne le QR code peut lire son contenu, y compris les coordonnées et les
+          clés Wi-Fi. Partage les codes sensibles uniquement avec les personnes concernées.
+        </p>
+        <h2>Liens et connexions</h2>
+        <p>
+          Le chargement des pages nécessite les ressources du site, polices comprises. QUBI n’ajoute ni
+          redirection, ni suivi de scan, ni identifiant au code. Quand tu ouvres un lien, le site de
+          destination reçoit ta requête et peut appliquer ses propres règles de confidentialité.
+        </p>
+        <Action />
+      </div>
+    </article>
+  )
+}

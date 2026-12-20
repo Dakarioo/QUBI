@@ -1,20 +1,20 @@
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { X } from 'lucide-react'
 export const titles = {
   help: 'Comment ça marche ?',
-  privacy: 'Vos données restent ici',
   levels: 'Correction d’erreur',
 }
 export type Topic = keyof typeof titles
 export function Guide({ topic, close }: { topic: Topic; close: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = ref.current!
     dialog.showModal()
     return () => dialog.close()
   }, [])
   return (
     <dialog
+      className="guide"
       ref={ref}
       aria-labelledby="guide-title"
       onCancel={close}
@@ -32,37 +32,20 @@ export function Guide({ topic, close }: { topic: Topic; close: () => void }) {
         {topic === 'help' ? (
           <>
             <ol>
-              <li>Choisissez le contenu et remplissez les champs.</li>
+              <li>Choisis le contenu et remplis les champs.</li>
+              <li>Conserve la correction M pour un usage courant. Clique sur « Générer le QR code ».</li>
               <li>
-                Conservez la correction M pour un usage courant. Cliquez sur « Générer le QR code ».
-              </li>
-              <li>
-                Choisissez le PNG pour une image ou le SVG pour une mise à l’échelle sans perte. Testez
-                le résultat avant impression.
+                Choisis le PNG pour une image ou le SVG pour une mise à l’échelle sans perte. Teste le
+                résultat avant impression.
               </li>
             </ol>
             <p>
-              Modifier le contenu ou la correction efface l’aperçu. Générez à nouveau le code avant de
+              Modifier le contenu ou la correction efface l’aperçu. Génère à nouveau le code avant de
               l’exporter.
             </p>
             <p>
               Le contenu d’un QR statique est fixe. Un lien fonctionne tant que la destination reste
               accessible.
-            </p>
-          </>
-        ) : topic === 'privacy' ? (
-          <>
-            <p>
-              QUBI crée votre code dans ce navigateur. Les champs ne sont envoyés à aucun serveur et
-              aucun historique n’est enregistré par l’application.
-            </p>
-            <p>
-              Le QR contient vos données directement. Partagez-le avec précaution, surtout s’il contient
-              un mot de passe Wi-Fi ou des coordonnées.
-            </p>
-            <p>
-              Ouvrir un lien après lecture contacte le site de destination. Les fichiers téléchargés
-              restent sur votre appareil.
             </p>
           </>
         ) : (
