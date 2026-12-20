@@ -101,7 +101,7 @@ Les dépendances installées, compilations, captures de contrôle et journaux lo
 
 Dépôt [Dakarioo/QUBI](https://github.com/Dakarioo/QUBI). Remote origin en lecture et en écriture `https://github.com/Dakarioo/QUBI.git`. Branche main fournie par le clone vide. Aucun autre projet ni historique à fusionner. L’identité Git locale était absente. Les commits utilisent ponctuellement le compte GitHub connecté Dakarioo et son adresse noreply, sans modifier la configuration globale.
 
-Le commit de livraison et le statut du push seront consignés après vérification de la référence distante.
+Le commit applicatif [89503ec1fa1d85dd3b85d3fb8399574928dd6b64](https://github.com/Dakarioo/QUBI/commit/89503ec1fa1d85dd3b85d3fb8399574928dd6b64) porte le message `feat: initialize QUBI static QR generator`. Le push vers origin/main a réussi. Le contrôle par `git ls-remote origin refs/heads/main` a confirmé cette empreinte immédiatement après publication. Un second commit exclusivement documentaire consigne ce résultat et le verdict dans le rapport. Aucun push forcé ni aucune réécriture d’historique.
 
 ## 12. Préparation de la phase 2
 
@@ -109,4 +109,4 @@ Reprendre les composants validés et conserver les frontières du moteur. La pag
 
 ## 13. Verdict final
 
-PARTIELLEMENT VALIDÉE — contrôles techniques réussis, publication Git à confirmer.
+**VALIDÉE** — les sept formats, les quatre niveaux de correction et les deux exports sont opérationnels. Les vérifications de types, les tests, le build et les décodages ont réussi. Le code est publié sur le dépôt officiel et le laboratoire a été préservé. Les limites de compatibilité décrites en section 10 demeurent. La phase 2 n’a pas été engagée.
