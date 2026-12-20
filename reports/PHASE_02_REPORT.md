@@ -126,7 +126,9 @@ Dix exemples de contenus ont donné dix aperçus, dix SVG et dix PNG relus exact
 
 Dépôt [Dakarioo/QUBI](https://github.com/Dakarioo/QUBI), remote `https://github.com/Dakarioo/QUBI.git`, branche `main`. Identité Git limitée à chaque commit, compte Dakarioo et adresse GitHub noreply. Aucun changement de configuration globale.
 
-Le commit de livraison prévu est `feat: build QUBI BOLD web experience`. Le résultat de la publication sera inscrit après vérification de la branche distante.
+- Livraison applicative [`aaf7f614258601000cb90e5200d92b45b2f7487c`](https://github.com/Dakarioo/QUBI/commit/aaf7f614258601000cb90e5200d92b45b2f7487c) — `feat: build QUBI BOLD web experience`.
+- Push réussi vers origin/main, de `33d1a76` à `aaf7f61`, sans forçage. La commande `git ls-remote origin refs/heads/main` a confirmé le même identifiant complet que HEAD après publication. Arbre de travail propre.
+- Suivi documentaire — `docs: record verified phase 02 delivery on GitHub`. Son identifiant figure dans [l’historique de ce rapport](https://github.com/Dakarioo/QUBI/commits/main/reports/PHASE_02_REPORT.md).
 
 ## 16. Préparation de la phase 3
 
@@ -134,4 +136,4 @@ Le périmètre suivant envisagé comprend les couleurs, les modules, les repère
 
 ## 17. Verdict
 
-**PARTIELLEMENT VALIDÉE** dans cette version préparatoire. Les contrôles fonctionnels et visuels ont réussi. La vérification du push reste à consigner.
+**VALIDÉE** pour le périmètre de la phase 02. Les quatre pages et le parcours de création sont opérationnels. Les validations, le décodage réel, les exports, les contrôles responsive et les parcours clavier ont réussi dans les conditions indiquées. Le moteur et le laboratoire sont intacts. Le build et la publication du code sur le dépôt officiel ont réussi. Les limites des essais sur appareils physiques et de la revue d’accessibilité sont détaillées en section 9.
