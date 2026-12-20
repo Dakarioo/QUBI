@@ -1,0 +1,38 @@
+@font-face {
+  font-family: Space Grotesk;
+  font-weight: 300 700;
+  src: url('/fonts/space-grotesk.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  src: url('/fonts/inter.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: IBM Plex Mono;
+  font-weight: 500;
+  src: url('/fonts/ibm-plex-mono.woff2') format('woff2');
+  font-display: swap;
+}
+:root {
+  --ink: #111;
+  --bone: #f5f1e8;
+  --lime: #c7ff3d;
+  --coral: #ff6b57;
+  --blue: #306bff;
+  --muted: #545049;
+  --focus: #1746b8;
+  --error: #ad2724;
+  --success: #176039;
+  --heading: 'Space Grotesk', sans-serif;
+  --body: 'Inter', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+  --line: 2px solid var(--ink);
+  --radius: 10px;
+  --shadow: 4px 4px 0 var(--ink);
+  --fast: 130ms;
+  --entry: 260ms;
+  --ease: cubic-bezier(0.22, 1.32, 0.42, 1);
+}
