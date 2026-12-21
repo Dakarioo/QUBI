@@ -110,7 +110,7 @@ Les premiers profils Chrome synthétiques de mise au point sont restés dans le 
 
 ## 20. Git et GitHub
 
-Branche main, origin en lecture et écriture sur `https://github.com/Dakarioo/QUBI.git`. Identité ponctuelle Dakarioo et adresse noreply des commits précédents. Le contrôle par motifs des ajouts relève deux chaînes de tests Wi-Fi synthétiques. Aucun secret réel ni fichier de profil détecté dans les ajouts. La vérification distante suit le commit de livraison.
+Branche main, origin en lecture et écriture sur `https://github.com/Dakarioo/QUBI.git`. Identité ponctuelle Dakarioo et adresse noreply des commits précédents. Le contrôle par motifs des ajouts relève deux chaînes de tests Wi-Fi synthétiques. Aucun secret réel ni fichier de profil détecté dans les ajouts. Le commit [83f9bdc](https://github.com/Dakarioo/QUBI/commit/83f9bdc11382956dd24dfea6fd086922f00ed5d5) porte le message `feat: add QUBI library and batch studio`. Le push de 85f089d à 83f9bdc a réussi sans forçage. La commande `git ls-remote origin refs/heads/main` a confirmé l’identifiant complet de HEAD et l’arbre de travail était propre. Le [suivi documentaire](https://github.com/Dakarioo/QUBI/commits/main/reports/PHASE_04_REPORT.md) consigne ce résultat.
 
 ## 21. Préparation de la phase 5
 
@@ -118,4 +118,4 @@ Avant un futur changement d’origine, expliquer le transfert par JSON et les ef
 
 ## 22. Verdict final
 
-Périmètre logiciel validé dans les conditions automatisées documentées. Les utilisateurs doivent préserver leurs sauvegardes et tester les QR sur leurs supports réels. La publication du site reste hors périmètre.
+Code publié sur GitHub et périmètre logiciel validé dans les conditions automatisées documentées. Les utilisateurs doivent préserver leurs sauvegardes et tester les QR sur leurs supports réels. La publication du site reste hors périmètre.
