@@ -13,7 +13,7 @@ import {
   FileDown,
   Globe,
 } from 'lucide-react'
-import { repo } from '../app/navigation'
+import { asset, repo, route } from '../app/navigation'
 import { Action } from '../components/Site'
 import { Questions } from '../components/Questions'
 import { formats } from '../components/formats'
@@ -43,13 +43,13 @@ function HeroArt() {
         title="Démo · github.com/Dakarioo/QUBI"
       >
         <img
-          src="/art/demo.svg"
+          src={asset('art/demo.svg')}
           width="592"
           height="592"
           alt="QR code de démonstration vers le dépôt GitHub de QUBI"
         />
         <div>
-          <img src="/logos/horizontal.svg" alt="QUBI" />
+          <img src={asset('logos/horizontal.svg')} alt="QUBI" />
           <span>
             QR de démo <ArrowUpRight />
           </span>
@@ -227,15 +227,15 @@ function Possibilities() {
         </h2>
         <p>Choisis un format pour l’ouvrir dans le QR Studio.</p>
         <div className="miniPrint" aria-hidden="true">
-          <img src="/art/bold.svg" alt="" />
-          <img src="/logos/symbol.svg" alt="" />
+          <img src={asset('art/bold.svg')} alt="" />
+          <img src={asset('logos/symbol.svg')} alt="" />
         </div>
       </div>
       <div className="formatList" data-enter="">
         {kinds.map((k) => {
           const [Icon, label, description] = formats[k]
           return (
-            <a key={k} href={'/studio?type=' + k}>
+            <a key={k} href={route('/studio', '?type=' + k)}>
               <Icon />
               <b>{label}</b>
               <span>{description}</span>
@@ -257,7 +257,7 @@ function Trust() {
           Ton QR statique garde son contenu, même si QUBI devient indisponible. Nous n’imposons aucune
           date d’expiration. Pour un lien, la page de destination doit rester accessible.
         </p>
-        <a href="/faq">
+        <a href={route('/faq')}>
           Comprendre les QR statiques <ArrowUpRight />
         </a>
       </section>
@@ -268,7 +268,7 @@ function Trust() {
           Ton navigateur génère le code sans envoyer tes données à un serveur. QUBI ne suit aucun scan.
           Pense à ce que tu partages, car toute personne qui scanne le code peut en lire le contenu.
         </p>
-        <a href="/privacy">
+        <a href={route('/privacy')}>
           Tes données et QUBI <ArrowUpRight />
         </a>
       </section>
@@ -312,7 +312,7 @@ export default function Home() {
             <br />
             fréquentes.
           </h2>
-          <a href="/faq">
+          <a href={route('/faq')}>
             Ouvrir la FAQ <ArrowUpRight />
           </a>
         </div>

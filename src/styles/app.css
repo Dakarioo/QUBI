@@ -472,7 +472,7 @@ main > article,
   }
 }
 @media (min-width: 861px) and (max-width: 1190px) {
-  .siteHead .wrap > nav a[href='/#fonctionnalites'] {
+  .siteHead .wrap > nav a[href$='/#fonctionnalites'] {
     display: none;
   }
   .siteHead .wrap > nav {

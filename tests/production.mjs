@@ -9,7 +9,7 @@ import { createCanvas, loadImage } from '@napi-rs/canvas'
 import jsQR from 'jsqr'
 
 const server = await preview({ preview: { host: '127.0.0.1', port: 4196, strictPort: true } })
-const url = server.resolvedUrls.local[0]
+const url = process.env.QUBI_TEST_URL || server.resolvedUrls.local[0]
 const widths = [320, 375, 390, 768, 1024, 1366, 1440]
 const root = '.test-output/phase4'
 await mkdir(root, { recursive: true })
@@ -74,7 +74,8 @@ async function suite(engine) {
   const issues = []
   const page = async () => {
     const p = await ctx.newPage()
-    p.setDefaultTimeout(7500)
+    if (full) await p.addInitScript({ path: 'node_modules/axe-core/axe.min.js' })
+    p.setDefaultTimeout(12000)
     p.on('pageerror', (err) => issues.push(err.message))
     p.on('request', (req) => {
       if (/^https?:/.test(req.url()) && !req.url().startsWith(url)) issues.push('external request')
@@ -99,7 +100,6 @@ async function suite(engine) {
   }
   async function audit(name) {
     if (!full) return
-    await p.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' })
     const violations = await p.evaluate(async () =>
       (
         await window.axe.run({
@@ -195,6 +195,7 @@ async function suite(engine) {
     await visible('Affiche')
     await p.locator('.card4 a').click()
     await p.locator('[data-review=verified]').waitFor()
+    assert.match(p.url(), /\/studio\/#edit=.+/)
     assert.equal(await p.inputValue('#field-url'), common)
     assert.equal(await p.locator('input[value=H]').isChecked(), true)
     const svg = await download(p, button('SVG'))
@@ -232,7 +233,7 @@ async function suite(engine) {
     await button('Supprimer la collection').click()
     await submit('Supprimer la collection')
     assert.equal(await p.locator('.card4').count(), 2)
-    await go('studio?type=wifi')
+    await go('studio/?type=wifi')
     await p.fill('#field-ssid', 'Café')
     const secret = 'wifi-test-1234'
     await p.fill('#field-password', secret)
@@ -348,7 +349,7 @@ async function suite(engine) {
       assert.match(report.toString(), /décodage/)
     }
     await ctx.setOffline(false)
-    await go('library')
+    await go('library/')
     await p.locator('.card4').first().waitFor()
     assert.equal(await p.locator('.card4').count(), 3)
     await p.locator('.card4').first().getByRole('button', { name: 'Supprimer', exact: true }).click()

@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowDown, ArrowUpRight, Menu, X, ShieldCheck } from 'lucide-react'
-import { links, repo, type Page } from '../app/navigation'
+import { asset, route, links, repo, type Page } from '../app/navigation'
 
 export function Action({
-  href = '/studio',
+  href = route('/studio'),
   children = 'Créer mon QR code',
   secondary = false,
 }: {
@@ -20,16 +20,21 @@ export function Action({
 }
 function Brand() {
   return (
-    <a href="/" className="brand" aria-label="QUBI · Accueil">
-      <img src="/logos/horizontal.svg" alt="QUBI" width="455" height="107" />
+    <a href={route('/')} className="brand" aria-label="QUBI · Accueil">
+      <img src={asset('logos/horizontal.svg')} alt="QUBI" width="455" height="107" />
     </a>
   )
 }
 function Nav({ page, close }: { page?: Page; close?: () => void }) {
   return (
     <nav aria-label={close ? 'Menu mobile' : 'Navigation principale'}>
-      {links.map(([href, label]) => (
-        <a href={href} key={href} onClick={close} aria-current={page === href ? 'page' : undefined}>
+      {links.map(([href, label, fragment]) => (
+        <a
+          href={route(href, fragment)}
+          key={label}
+          onClick={close}
+          aria-current={!fragment && page === href ? 'page' : undefined}
+        >
           {label}
         </a>
       ))}
@@ -70,7 +75,7 @@ function MobileMenu({ page, close }: { page?: Page; close: () => void }) {
           </button>
         </div>
         <Nav page={page} close={close} />
-        <a className="privacyLink" href="/privacy">
+        <a className="privacyLink" href={route('/privacy')}>
           <ShieldCheck />
           Confidentialité
         </a>
@@ -87,7 +92,7 @@ export function Header({ page }: { page?: Page }) {
         <Nav page={page} />
         <div className="headActions">
           {page === '/studio' || page === '/library' || page === '/batch' ? (
-            <a className="privacyLink" href="/privacy">
+            <a className="privacyLink" href={route('/privacy')}>
               <ShieldCheck />
               100 % local
             </a>
@@ -120,13 +125,13 @@ export function Footer() {
             <strong>Make it. Scan it. Keep it.</strong>
           </div>
           <nav aria-label="Pied de page">
-            <a href="/">Accueil</a>
-            <a href="/studio">QR Studio</a>
-            <a href="/library">Bibliothèque</a>
-            <a href="/batch">Génération en masse</a>
-            <a href="/#fonctionnalites">Fonctionnalités</a>
-            <a href="/faq">FAQ</a>
-            <a href="/privacy">Confidentialité</a>
+            <a href={route('/')}>Accueil</a>
+            <a href={route('/studio')}>QR Studio</a>
+            <a href={route('/library')}>Bibliothèque</a>
+            <a href={route('/batch')}>Génération en masse</a>
+            <a href={route('/', '#fonctionnalites')}>Fonctionnalités</a>
+            <a href={route('/faq')}>FAQ</a>
+            <a href={route('/privacy')}>Confidentialité</a>
           </nav>
         </div>
         <div className="footBottom">

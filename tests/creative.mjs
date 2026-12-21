@@ -7,7 +7,7 @@ import { createCanvas, loadImage } from '@napi-rs/canvas'
 import jsQR from 'jsqr'
 
 const server = await preview({ preview: { host: '127.0.0.1', port: 4194, strictPort: true } })
-const url = server.resolvedUrls.local[0]
+const url = process.env.QUBI_TEST_URL || server.resolvedUrls.local[0]
 const failures = []
 let checks = 0,
   maxError = 0
@@ -106,7 +106,7 @@ async function suite(browser, engine) {
   p.on('request', (req) => {
     if (/^https?:/.test(req.url()) && !req.url().startsWith(url)) errors.push('external request')
   })
-  await p.goto(url + 'studio?type=text', { waitUntil: 'networkidle' })
+  await p.goto(url + 'studio/?type=text', { waitUntil: 'networkidle' })
   await p.context().setOffline(true)
   const button = (name) => p.getByRole('button', { name, exact: true })
   const panel = (name) => p.locator('summary').filter({ hasText: name })

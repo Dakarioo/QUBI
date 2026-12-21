@@ -43,10 +43,11 @@ export function Privacy() {
           La bibliothèque enregistre tes créations uniquement à ta demande, sans les clés Wi-Fi. Les
           contenus et logos sont accessibles depuis ce profil, sans chiffrement par QUBI. La bibliothèque
           ne se synchronise pas. Effacer les données du site ou fermer une fenêtre privée peut la vider.
-          Exporte une sauvegarde JSON et protège ce fichier en clair. Tu peux effacer ta bibliothèque,
-          sans garantie d’effacement physique. Les lots CSV restent en mémoire, hors bibliothèque. Les
-          fichiers téléchargés restent là où tu les as sauvegardés. Ton navigateur et ton gestionnaire de
-          mots de passe ont leurs propres réglages.
+          Avant de changer d’adresse ou de navigateur, exporte une sauvegarde JSON et protège ce fichier
+          en clair. Les applications hébergées sur la même origine partagent l’accès au stockage du site.
+          Tu peux effacer ta bibliothèque, sans garantie d’effacement physique. Les lots CSV restent en
+          mémoire, hors bibliothèque. Les fichiers téléchargés restent là où tu les as sauvegardés. Ton
+          navigateur et ton gestionnaire de mots de passe ont leurs propres réglages.
         </p>
         <h2>Ce qu’un scan révèle</h2>
         <p>
@@ -55,9 +56,10 @@ export function Privacy() {
         </p>
         <h2>Liens et connexions</h2>
         <p>
-          Le chargement des pages nécessite les ressources du site, polices comprises. QUBI n’ajoute ni
-          redirection, ni suivi de scan, ni identifiant au code. Quand tu ouvres un lien, le site de
-          destination reçoit ta requête et peut appliquer ses propres règles de confidentialité.
+          Sur le site public, GitHub Pages reçoit les requêtes de chargement des pages et des ressources,
+          polices comprises. QUBI n’ajoute ni redirection, ni suivi de scan, ni identifiant au code.
+          Quand tu ouvres un lien, le site de destination reçoit ta requête et peut appliquer ses propres
+          règles de confidentialité.
         </p>
         <Action />
       </div>

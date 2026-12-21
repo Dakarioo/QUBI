@@ -11,7 +11,7 @@ const browser = await chromium.launch({
 try {
   const p = await browser.newPage({ reducedMotion: 'reduce' })
   const url = server.resolvedUrls.local[0]
-  await p.goto(url + 'batch', { waitUntil: 'networkidle' })
+  await p.goto(url + 'batch/', { waitUntil: 'networkidle' })
   const csv =
     'name,type,content\n' +
     Array.from({ length: 250 }, (_, i) => 'affiche,url,https://example.org/' + i).join('\n')
@@ -46,7 +46,7 @@ try {
   })
   assert.equal(manifest.entries.length, 250)
   await file.delete()
-  await p.goto(url + 'studio?type=text')
+  await p.goto(url + 'studio/?type=text')
   await p.fill('#field-text', 'Exemple')
   await p.click('.primary')
   await p.click('.save4 button')

@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { Header, Footer } from '../components/Site'
-import { currentPage } from './navigation'
+import { currentPage, route } from './navigation'
 
 const Home = lazy(() => import('../pages/Home'))
 const Studio = lazy(() => import('../pages/Studio'))
@@ -18,7 +18,7 @@ const routes = {
 } as const
 const page = currentPage(location.pathname)
 const [Content, title] = page ? routes[page] : [null, 'Page introuvable']
-document.title = title + ' — QUBI'
+if (import.meta.env.DEV) document.title = title + ' — QUBI'
 
 export function App() {
   return (
@@ -40,7 +40,7 @@ export function App() {
           ) : (
             <div className="wrap section">
               <h1>Page introuvable.</h1>
-              <a href="/">Retour à l’accueil</a>
+              <a href={route('/')}>Retour à l’accueil</a>
             </div>
           )}
         </Suspense>

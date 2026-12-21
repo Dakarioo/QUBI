@@ -2,6 +2,7 @@
   "name": "qubi",
   "version": "0.1.0",
   "private": true,
+  "homepage": "https://dakarioo.github.io/QUBI/",
   "type": "module",
   "engines": {
     "node": "^22.12.0 || ^24.0.0 || >=26"
@@ -15,7 +16,8 @@
     "test:browser": "node tests/browser.mjs",
     "test:experience": "node tests/experience.mjs",
     "format": "prettier --write src tests scripts vite.config.ts index.html",
-    "postbuild": "node scripts/static-pages.mjs",
+    "postbuild": "node scripts/static-pages.mjs && node scripts/check-pages.mjs",
+    "test:pages": "node tests/pages.mjs",
     "test:creative": "node tests/creative.mjs",
     "test:production": "node tests/production.mjs",
     "test:volume": "node tests/volume.mjs"

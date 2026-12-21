@@ -8,7 +8,7 @@ const repo = 'https://github.com/Dakarioo/QUBI'
 const server = await preview({
   preview: { host: '127.0.0.1', port: Number(process.env.QUBI_TEST_PORT || 4193), strictPort: true },
 })
-const url = server.resolvedUrls.local[0]
+const url = process.env.QUBI_TEST_URL || server.resolvedUrls.local[0]
 
 async function demo(page, src) {
   const data = await page.evaluate(async (src) => {
@@ -27,6 +27,7 @@ async function demo(page, src) {
 async function check(browser) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
   page.setDefaultTimeout(6000)
+  await page.addInitScript({ path: 'node_modules/jsqr/dist/jsQR.js' })
   const issues = []
   page.on('pageerror', (err) => issues.push(err.message))
   page.on('request', (req) => {
@@ -58,8 +59,7 @@ async function check(browser) {
       )
       assert.ok(scripts.some((name) => name.includes('/Home-')))
       assert.ok(!scripts.some((name) => name.includes('/Studio-')))
-      await page.addScriptTag({ path: 'node_modules/jsqr/dist/jsQR.js' })
-      await demo(page, '/art/demo.svg')
+      await demo(page, url + 'art/demo.svg')
       assert.equal(await page.locator('.demoTicket').getAttribute('href'), repo)
     }
     for (const w of widths) {
@@ -95,7 +95,7 @@ async function check(browser) {
   await page.keyboard.press('Escape')
   await page.locator('.menuTrigger:focus').waitFor()
   await menu.click()
-  await page.locator('.mobileMenu a[href="/faq"]').click()
+  await page.locator('.mobileMenu a[href$="/faq/"]').click()
   await page.waitForURL(/\/faq\/?$/)
   const first = page.locator('summary').first()
   await first.focus()
@@ -104,11 +104,11 @@ async function check(browser) {
   await page.locator('details[open]').waitFor()
   await page.keyboard.press('Space')
   await page.locator('details[open]').waitFor({ state: 'detached' })
-  await page.locator('footer a[href="/privacy"]').click()
+  await page.locator('footer a[href$="/privacy/"]').click()
   await page.locator('.privacyPage').waitFor()
-  await page.locator('footer a[href="/#fonctionnalites"]').click()
+  await page.locator('footer a[href$="/#fonctionnalites"]').click()
   await page.locator('#fonctionnalites:focus').waitFor()
-  await page.locator('.heroActions a[href="/studio"]').click()
+  await page.locator('.heroActions a[href$="/studio/"]').click()
   await page.locator('[data-state=empty]').waitFor()
   const radio = page.locator('input[name=kind]:checked')
   assert.equal(await radio.inputValue(), 'url')
@@ -145,7 +145,7 @@ async function check(browser) {
   await size(1366)
   for (const [type, id] of Object.entries(fields)) {
     await page.locator('header .brand').first().click()
-    await page.locator('.formatList a[href="/studio?type=' + type + '"]').click()
+    await page.locator('.formatList a[href$="/studio/?type=' + type + '"]').click()
     await page.locator('#field-' + id).waitFor()
     assert.equal(await radio.inputValue(), type)
     if (type === 'wifi') {
@@ -155,7 +155,7 @@ async function check(browser) {
       assert.equal(await page.inputValue('#field-password'), '')
     }
   }
-  await go('studio?type=unknown')
+  await go('studio/?type=unknown')
   assert.equal(await radio.inputValue(), 'url')
   assert.deepEqual(issues, [])
   console.log('Navigation, menu, clavier, FAQ, mouvement réduit, états et 7 présélections OK')

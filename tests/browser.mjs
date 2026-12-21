@@ -102,6 +102,8 @@ async function exportData(page, format, filename) {
 try {
   browser = await chromium.launch({ channel: process.env.QUBI_BROWSER || 'chrome' })
   const page = await browser.newPage({ viewport: { width: 1440, height: 950 }, reducedMotion: 'reduce' })
+  // Separate jsQR instance to verify the downloaded files.
+  await page.addInitScript({ path: 'node_modules/jsqr/dist/jsQR.js' })
   const issues = []
   page.setDefaultTimeout(6000)
   page.on('pageerror', (err) => issues.push(err.message))
@@ -119,9 +121,7 @@ try {
     )
       issues.push('Unexpected request')
   })
-  await page.goto(url + 'studio', { waitUntil: 'networkidle' })
-  // Separate jsQR instance to verify the downloaded files.
-  await page.addScriptTag({ path: 'node_modules/jsqr/dist/jsQR.js' })
+  await page.goto(url + 'studio/', { waitUntil: 'networkidle' })
   for (const w of [320, 375, 390, 768, 920, 1024, 1366, 1440]) {
     await page.setViewportSize({ width: w, height: 850 })
     for (const kind of new Set(examples.map((row) => row[0]))) {

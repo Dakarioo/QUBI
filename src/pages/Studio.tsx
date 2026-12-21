@@ -1,3 +1,4 @@
+import { route } from '../app/navigation'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { SaveCreation } from '../features/library/Forms'
 import { needsKey, styleOf, type Item } from '../features/library/model'
@@ -55,7 +56,7 @@ export default function Studio() {
       <div className="wrap space4">
         <h1>Ouverture impossible</h1>
         <p role="alert">{error}</p>
-        <a className="btn4" href="/library">
+        <a className="btn4" href={route('/library')}>
           Bibliothèque
         </a>
       </div>
@@ -167,7 +168,7 @@ function Editor({ loaded }: { loaded?: Existing }) {
           <div className="editing4">
             <strong>Édition · {previous.name}</strong>{' '}
             {needsKey(draft) && !draft.password && ' Ressaisis la clé Wi-Fi puis génère le code.'}{' '}
-            <a href="/library">Bibliothèque</a>
+            <a href={route('/library')}>Bibliothèque</a>
           </div>
         )}
         <div className="studio">
@@ -264,7 +265,7 @@ function Editor({ loaded }: { loaded?: Existing }) {
         </div>
       </div>
       <p className="batchLink">
-        Plusieurs codes à créer ? <a href="/batch">Génération en masse depuis un CSV</a>
+        Plusieurs codes à créer ? <a href={route('/batch')}>Génération en masse depuis un CSV</a>
       </p>
       {topic && <Guide topic={topic} close={() => open(undefined)} />}
     </>

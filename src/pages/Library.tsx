@@ -1,3 +1,4 @@
+import { route } from '../app/navigation'
 import { memo, useEffect, useState } from 'react'
 import {
   ArrowUpRight,
@@ -121,7 +122,7 @@ export default function Library() {
             {c.items.length} création{c.items.length === 1 ? '' : 's'} · Sur ce navigateur uniquement
           </p>
         </div>
-        <a href="/studio" className="action">
+        <a href={route('/studio')} className="action">
           <Plus />
           Créer un QR
         </a>
@@ -285,7 +286,7 @@ export default function Library() {
                     Effacer les filtres
                   </button>
                 ) : (
-                  <a className="btn4" href="/studio">
+                  <a className="btn4" href={route('/studio')}>
                     <LibraryBig />
                     Ouvrir le Studio
                   </a>
@@ -306,7 +307,10 @@ export default function Library() {
                         </small>
                         <h3>{item.name}</h3>
                         <p>{c.groups.find((g) => g.id === item.group)?.name ?? 'Sans collection'}</p>
-                        <a className="btn4 lime" href={'/studio#edit=' + item.id}>
+                        <a
+                          className="btn4 lime"
+                          href={route('/studio', '#edit=' + encodeURIComponent(item.id))}
+                        >
                           Ouvrir et exporter <ArrowUpRight />
                         </a>
                         <div className="row4">
