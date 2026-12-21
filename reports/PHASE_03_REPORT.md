@@ -102,7 +102,7 @@ Le [protocole](../docs/READABILITY_TESTS.md) décrit les combinaisons et les lim
 
 ## 18. Git et GitHub
 
-Branche main, origin en lecture et écriture sur `https://github.com/Dakarioo/QUBI.git`. Identité ponctuelle Dakarioo et adresse noreply des commits précédents. La vérification de publication suit le premier commit de livraison.
+Branche main, origin en lecture et écriture sur `https://github.com/Dakarioo/QUBI.git`. Identité ponctuelle Dakarioo et adresse noreply des commits précédents. Le commit [390bc5a](https://github.com/Dakarioo/QUBI/commit/390bc5a692954e33d6adecf043f72761b44ce2ab) porte le message `feat: add QUBI Creative Studio customization`. Push réussi de 5c46ca6 à 390bc5a sans forçage. La commande `git ls-remote origin refs/heads/main` a confirmé le même identifiant complet que HEAD après publication, avec un arbre local propre. Un [suivi documentaire](https://github.com/Dakarioo/QUBI/commits/main/reports/PHASE_03_REPORT.md) consigne cette vérification.
 
 ## 19. Préparation de la phase 4
 
@@ -110,4 +110,4 @@ Le style est sérialisable et la configuration de sortie indépendante. Avant un
 
 ## 20. Verdict final
 
-Périmètre logiciel validé dans les conditions automatisées ci-dessus. La lecture sur le support réel reste à vérifier avant diffusion. La publication du site est hors périmètre.
+Code publié sur GitHub et périmètre logiciel validé dans les conditions automatisées ci-dessus. La lecture sur le support réel reste à vérifier avant diffusion. La publication du site est hors périmètre.
