@@ -86,7 +86,7 @@ export function Header({ page }: { page?: Page }) {
         <Brand />
         <Nav page={page} />
         <div className="headActions">
-          {page === '/studio' ? (
+          {page === '/studio' || page === '/library' || page === '/batch' ? (
             <a className="privacyLink" href="/privacy">
               <ShieldCheck />
               100 % local
@@ -122,6 +122,8 @@ export function Footer() {
           <nav aria-label="Pied de page">
             <a href="/">Accueil</a>
             <a href="/studio">QR Studio</a>
+            <a href="/library">Bibliothèque</a>
+            <a href="/batch">Génération en masse</a>
             <a href="/#fonctionnalites">Fonctionnalités</a>
             <a href="/faq">FAQ</a>
             <a href="/privacy">Confidentialité</a>

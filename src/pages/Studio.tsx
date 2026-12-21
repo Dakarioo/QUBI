@@ -1,4 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { SaveCreation } from '../features/library/Forms'
+import { needsKey, styleOf, type Item } from '../features/library/model'
+import { list, errorText } from '../features/library/storage'
+import type { Style } from '../features/qr-generator/style'
 import { Design } from '../components/Design'
 import { useReadability, labels } from '../components/useReadability'
 import { classic, styleName } from '../features/qr-generator/style'
@@ -24,18 +28,65 @@ function initialDraft() {
   const type = new URLSearchParams(location.search).get('type')
   return blank(kinds.find((kind) => kind === type) ?? 'url')
 }
+type Existing = { item: Item; style: Style }
 export default function Studio() {
+  const [id] = useState(() => new URLSearchParams(location.hash.slice(1)).get('edit'))
+  const [loaded, set] = useState<Existing>()
+  const [error, warn] = useState('')
+  useEffect(() => {
+    if (!id) return
+    let active = true
+    list()
+      .then((c) => {
+        if (!active) return
+        const item = c.items.find((i) => i.id === id)
+        if (!item) warn('Création introuvable dans ce navigateur.')
+        else set({ item, style: styleOf(item, c) })
+      })
+      .catch((e) => {
+        if (active) warn(errorText(e))
+      })
+    return () => {
+      active = false
+    }
+  }, [id])
+  if (error)
+    return (
+      <div className="wrap space4">
+        <h1>Ouverture impossible</h1>
+        <p role="alert">{error}</p>
+        <a className="btn4" href="/library">
+          Bibliothèque
+        </a>
+      </div>
+    )
+  if (id && !loaded)
+    return (
+      <p className="loading" role="status">
+        Ouverture de la création…
+      </p>
+    )
+  return <Editor loaded={loaded} />
+}
+function Editor({ loaded }: { loaded?: Existing }) {
+  const [previous, remember] = useState(loaded?.item)
+  const [notice, announce] = useState('')
   const [modified, setModified] = useState(false)
   const frame = useRef(0)
   useEffect(() => () => cancelAnimationFrame(frame.current), [])
-  const [draft, setDraft] = useState(initialDraft)
-  const [level, setLevel] = useState<Level>('M')
+  const [draft, setDraft] = useState(() => loaded?.item.draft ?? initialDraft())
+  const [level, setLevel] = useState<Level>(loaded?.item.level ?? 'M')
   const [issues, setIssues] = useState<Issues>({})
-  const [result, setResult] = useState<Matrix | null>(null)
-  const [pixels, setPixels] = useState<Resolution>(1024)
-  const [style, setStyle] = useState(classic)
+  const [result, setResult] = useState<Matrix | null>(() => {
+    if (!loaded || needsKey(draft)) return null
+    const outcome = generate(draft, level)
+    return outcome.ok ? outcome.matrix : null
+  })
+  const [pixels, setPixels] = useState<Resolution>(loaded?.item.pixels ?? 1024)
+  const [style, setStyle] = useState(loaded?.style ?? classic)
   const [design, showDesign] = useState(false)
   const { review, retry } = useReadability(result, style, pixels)
+  useEffect(() => announce(''), [draft, style, pixels, level])
   function edit(next: boolean) {
     showDesign(next)
     requestAnimationFrame(() => {
@@ -112,6 +163,13 @@ export default function Studio() {
             Mode d’emploi
           </button>
         </div>
+        {previous && (
+          <div className="editing4">
+            <strong>Édition · {previous.name}</strong>{' '}
+            {needsKey(draft) && !draft.password && ' Ressaisis la clé Wi-Fi puis génère le code.'}{' '}
+            <a href="/library">Bibliothèque</a>
+          </div>
+        )}
         <div className="studio">
           <div className="panel tools">
             <div className="switcher">
@@ -185,9 +243,29 @@ export default function Studio() {
             kind={draft.kind}
             invalid={Object.keys(issues).length > 0}
             busy={busy}
-          />
+          >
+            {review?.canvas && (
+              <SaveCreation
+                previous={previous}
+                input={{ draft, level, pixels, style }}
+                onSave={(item) => {
+                  remember(item)
+                  announce('Enregistrement effectué.')
+                  history.replaceState(null, '', '#edit=' + item.id)
+                }}
+              />
+            )}
+            {notice && (
+              <p className="saved4" role="status">
+                {notice}
+              </p>
+            )}
+          </Preview>
         </div>
       </div>
+      <p className="batchLink">
+        Plusieurs codes à créer ? <a href="/batch">Génération en masse depuis un CSV</a>
+      </p>
       {topic && <Guide topic={topic} close={() => open(undefined)} />}
     </>
   )

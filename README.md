@@ -13,6 +13,8 @@ QUBI crée des QR codes statiques dans le navigateur, sans inscription. Par exem
 | `/` | Accueil BOLD, exemples, fonctionnement et sept formats |
 | `/studio` | Créer, personnaliser, vérifier et exporter un code |
 | `/studio?type=wifi` | Ouvrir directement le formulaire Wi-Fi vide |
+| `/library` | Sauvegarder, classer, rechercher et rouvrir les créations de ce navigateur |
+| `/batch` | Importer et corriger un CSV, générer des SVG ou PNG et télécharger un ZIP |
 | `/faq` | Huit réponses sur l’utilisation des codes statiques |
 | `/privacy` | Génération locale, fichiers, liens et données visibles au scan |
 
@@ -26,6 +28,9 @@ Le billet **QR de démo** de l’accueil ouvre le [dépôt GitHub officiel](http
 4. Ouvrez **Design**. Choisissez un modèle, modifiez les couleurs, modules et repères, puis ajoutez éventuellement un logo local. Les réglages graphiques conservent la matrice.
 5. Attendez la relecture. En cas d’échec, corrigez le design ou appliquez Classic. Un test indisponible bloque aussi les exports.
 6. Choisissez PNG à 512, 1 024 ou 2 048 px, SVG vectoriel ou PDF sur une page carrée. Conservez la marge unie. Vérifiez le fichier à taille réelle avec les appareils visés.
+7. Pour conserver le résultat, choisissez **Enregistrer dans la bibliothèque**, nommez la création et confirmez. QUBI retire toujours la clé Wi-Fi. Pour récupérer les autres données sur un autre navigateur, exportez un JSON depuis **Sauvegardes et données** et protégez ce fichier.
+
+Dans **Génération en masse**, téléchargez l’exemple CSV pour essayer les sept catégories. Le traitement est limité à 250 lignes, 1 Mio de CSV et 32 Mio de fichiers QR. Aucun lot n’est sauvegardé dans la bibliothèque.
 
 Le changement de catégorie efface la saisie précédente. Un QR peut révéler toutes les informations qu’il contient, y compris le mot de passe Wi-Fi. Partagez-le uniquement avec ses destinataires.
 
@@ -54,25 +59,29 @@ Ouvrez [l’accueil](http://127.0.0.1:5180/) ou [le Studio](http://127.0.0.1:518
 | `npm run test:browser` | Après build, démarre un serveur temporaire sur 4192, teste le rendu et décode les exports avec Chrome et jsQR |
 | `npm run test:experience` | Après build, vérifie les pages, les liens, le clavier et le décodage de la démo sur le port 4193 |
 | `npm run test:creative` | Décode les fichiers personnalisés sous Chrome, Firefox et WebKit sur le port 4194. Ajouter `-- chrome` pour Chrome seul |
+| `npm run test:production` | Après build, teste bibliothèque, consentement, CSV, ZIP et décodage sous les trois moteurs, port 4196 |
+| `npm run test:volume` | Après build, mesure 250 SVG et teste 500 créations synthétiques sous Chrome, port 4197 |
 | `npm run format` | Formate les sources et tests avec Prettier |
 
-Pour reproduire la validation, lancer dans l’ordre `npm run typecheck`, `npm test`, `npm run build`, `npm run test:browser` et `npm run test:experience`. Ne pas modifier le build pendant ce test. Le canal Playwright par défaut est chrome. La variable facultative QUBI_BROWSER permet de choisir un autre canal Chromium installé. La variable facultative QUBI_TEST_PORT change le port du test de parcours. Aucun linter séparé n’est configuré.
+Pour reproduire la validation, lancer dans l’ordre `npm run typecheck`, `npm test`, `npm run build`, `npm run test:browser` puis `npm run test:experience -- chrome firefox webkit`, `npm run test:creative`, `npm run test:production` et `npm run test:volume`. Ne pas modifier le build pendant ce test. Le canal Playwright par défaut est chrome. La variable facultative QUBI_BROWSER permet de choisir un autre canal Chromium installé. La variable facultative QUBI_TEST_PORT change le port du test de parcours. Aucun linter séparé n’est configuré.
 
 Pour vérifier également Firefox et WebKit, installer leurs binaires de test avec `node node_modules/playwright-core/cli.js install firefox webkit`, puis lancer `npm run test:experience -- chrome firefox webkit` et `npm run test:creative`. WebKit sous Windows ne reproduit pas toutes les préférences clavier de Safari.
 
 ## Organisation
 
 - `src/app` sélectionne la page, avec des imports différés par route.
-- `src/pages` réunit l’accueil, le Studio et les pages d’information. Le Studio orchestre la saisie et la génération.
+- `src/pages` réunit l’accueil, les deux Studios, la bibliothèque et les pages d’information. Le Studio orchestre la saisie et la génération.
 - `scripts/static-pages.mjs` écrit les index de dossiers lors du build. Servir `dist` à la racine d’un domaine avec les index activés. Les chemins absolus supposent cette racine.
 - `src/components` contient les formulaires, l’aide et l’aperçu.
 - `src/features/qr-generator` rassemble le modèle, les encodeurs, la validation, les services de rendu, les exports et les tests unitaires.
+- `src/features/library` gère les créations, les collections, IndexedDB et les sauvegardes.
+- `src/features/batch` associe les colonnes, valide, produit les fichiers et construit le ZIP.
 - `src/styles`, `src/assets` et `public` contiennent les ressources de QUBI BOLD.
 - `tests/browser.mjs` teste le build avec un navigateur réel et des contenus synthétiques.
 
 ## Confidentialité et limites
 
-L’installation npm contacte le registre des dépendances. Au chargement, le navigateur récupère les ressources du serveur local. La version de développement utilise aussi la connexion locale de mise à jour Vite. La génération et les téléchargements ne nécessitent aucune API externe. Les polices sont locales. Aucune saisie n’est ajoutée à l’URL, envoyée à une plateforme QR ou enregistrée par l’application dans les stockages du navigateur.
+L’installation npm contacte le registre des dépendances. Au chargement, le navigateur récupère les ressources du serveur local. La version de développement utilise aussi la connexion locale de mise à jour Vite. La génération et les téléchargements ne nécessitent aucune API externe. Les polices sont locales. Les contenus ne sont pas transmis à une plateforme QR. Seul un enregistrement volontaire conserve la création et son logo dans IndexedDB, sans la clé Wi-Fi. La bibliothèque est liée à l’origine du site et au profil utilisé. Elle ne se synchronise pas et peut disparaître avec les données du site. QUBI ne chiffre ni la base ni les sauvegardes. Utilisez la boucle locale ou HTTPS pour les fonctions de stockage.
 
 Un lecteur, un système d’exploitation ou un gestionnaire de mots de passe peut avoir ses propres comportements. L’ouverture d’un lien contacte la destination. Le décodage automatique vérifie le contenu numérique, sans garantir l’interprétation du QR par chaque appareil.
 
@@ -82,7 +91,9 @@ Un lecteur, un système d’exploitation ou un gestionnaire de mots de passe peu
 
 [Creative Studio](docs/CREATIVE_STUDIO.md) · [Styles](docs/QR_STYLING.md) · [Logos](docs/LOGO_SAFETY.md) · [Exports](docs/EXPORT_PIPELINE.md) · [Lisibilité](docs/READABILITY_TESTS.md) · [Phase 03](reports/PHASE_03_REPORT.md)
 
-La [feuille de route](docs/ROADMAP.md) réserve la bibliothèque, le déploiement et les services dynamiques aux prochaines phases.
+[Bibliothèque](docs/LIBRARY.md) · [Stockage](docs/LOCAL_STORAGE.md) · [Collections](docs/COLLECTIONS.md) · [Confidentialité et sauvegardes](docs/PRIVACY_AND_BACKUP.md) · [CSV](docs/CSV_IMPORT.md) · [Génération groupée](docs/BATCH_PIPELINE.md) · [ZIP](docs/ZIP_EXPORT.md) · [Phase 04](reports/PHASE_04_REPORT.md)
+
+La [feuille de route](docs/ROADMAP.md) réserve le déploiement et les services dynamiques aux prochaines phases.
 
 ## Licences
 

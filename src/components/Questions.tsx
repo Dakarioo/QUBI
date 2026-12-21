@@ -10,7 +10,7 @@ const faq = [
   ],
   [
     'Faut-il créer un compte ?',
-    'Tu peux utiliser le Studio directement, sans inscription. Télécharge tes fichiers avant de quitter la page, car QUBI ne conserve aucun historique de création.',
+    'Tu peux utiliser le Studio directement, sans inscription. Tu peux enregistrer tes créations dans la bibliothèque de ce navigateur. Exporte une sauvegarde JSON pour les transférer. Les clés Wi-Fi sont exclues de la bibliothèque.',
   ],
   [
     'Puis-je modifier un QR code après téléchargement ?',

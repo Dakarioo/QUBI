@@ -186,7 +186,7 @@ p {
   transition: transform var(--fast) var(--ease);
 }
 .siteHead nav {
-  gap: clamp(24px, 3vw, 54px);
+  gap: clamp(16px, 2vw, 40px);
   font-size: 15px;
   letter-spacing: -0.025em;
   font-weight: 580;
@@ -464,10 +464,27 @@ main > article,
     width: 91%;
   }
   .siteHead nav {
-    gap: 24px;
+    gap: 14px;
+    font-size: 14px;
   }
   .footTop nav {
     gap: 16px;
+  }
+}
+@media (min-width: 861px) and (max-width: 1190px) {
+  .siteHead .wrap > nav a[href='/#fonctionnalites'] {
+    display: none;
+  }
+  .siteHead .wrap > nav {
+    gap: 14px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .siteHead .wrap {
+    width: 95%;
+  }
+  .headActions .action {
+    padding-inline: 10px;
   }
 }
 @media (max-width: 860px) {

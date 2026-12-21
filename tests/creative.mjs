@@ -201,6 +201,7 @@ async function suite(browser, engine) {
   await p.locator('.paletteList button').nth(1).click()
   assert.equal(await verdict(), 'verified')
   await button('Couleurs par défaut').click()
+  assert.equal(await p.getByLabel('Centres · HEX').inputValue(), '#000000')
   if (full) {
     await p.getByLabel('Centres · HEX').fill('#787878')
     assert.equal(await verdict(), 'failed')

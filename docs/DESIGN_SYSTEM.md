@@ -50,6 +50,14 @@ Le survol des liens de format soulève la carte de 3 px. Les boutons s’enfonce
 
 Le billet et les illustrations ajoutent deux durées spécifiques de 480 et 390 ms, définies par --ticket-entry et --sticker-entry. Aucune boucle décorative. La rotation de progression utilise --spin, soit 720 ms par tour, uniquement pendant le calcul. Le générateur n’attend jamais la fin d’une animation. Avec prefers-reduced-motion, les animations et transitions sont coupées. Les textes, coches et états restent disponibles.
 
+## Bibliothèque et Batch Studio
+
+workspace.css prolonge les couleurs, la grille, les ombres et les rayons BOLD. Les cartes de bibliothèque séparent le QR de ses métadonnées et des actions. Les collections passent d’une colonne à une liste déroulante à 900 px. La grille s’adapte à la place disponible. Le Batch Studio présente les lignes en blocs numérotés. La colonne Production passe sous les étapes sur petit écran avec un raccourci direct. Le texte détaille les résultats en complément de la barre de progression native.
+
+TaskDialog utilise un dialogue modal, un titre associé, une action d’annulation et une confirmation explicite. Les sauvegardes sensibles demandent une case à cocher. Échap ferme les dialogues au repos. Les champs masqués de sélection de fichier ont un indicateur de focus sur leur libellé. Les nouveaux composants suivent la préférence de réduction des mouvements.
+
+Entre 861 et 1 190 px, Fonctionnalités reste disponible dans le pied de page pour réserver la place aux deux nouveaux liens du bandeau. Le menu mobile conserve toutes les destinations.
+
 ## Vérification
 
 Après compilation, exécuter `npm run test:browser` et `npm run test:experience`. Vérifier en complément les points de rupture intermédiaires, le focus au retour des dialogues et la lecture du code à sa taille d’impression. Le test numérique ne garantit ni la qualité d’une impression ni le comportement de chaque lecteur.

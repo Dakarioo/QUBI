@@ -4,6 +4,8 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 const shell = await readFile('dist/index.html', 'utf8')
 for (const [page, title] of Object.entries({
   studio: 'QR Studio',
+  library: 'Bibliothèque',
+  batch: 'Génération en masse',
   faq: 'Questions fréquentes',
   privacy: 'Confidentialité',
 })) {

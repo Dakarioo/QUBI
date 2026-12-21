@@ -16,21 +16,29 @@
     "test:experience": "node tests/experience.mjs",
     "format": "prettier --write src tests scripts vite.config.ts index.html",
     "postbuild": "node scripts/static-pages.mjs",
-    "test:creative": "node tests/creative.mjs"
+    "test:creative": "node tests/creative.mjs",
+    "test:production": "node tests/production.mjs",
+    "test:volume": "node tests/volume.mjs"
   },
   "dependencies": {
+    "fflate": "0.8.4",
+    "idb": "8.0.4",
     "jsqr": "1.4.0",
     "lucide-react": "1.94.0",
+    "papaparse": "5.7.2",
     "qrcode": "1.5.4",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@napi-rs/canvas": "0.1.100",
+    "@types/papaparse": "5.5.3",
     "@types/qrcode": "1.5.6",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
+    "axe-core": "4.14.1",
+    "fake-indexeddb": "6.2.9",
     "pdfjs-dist": "5.4.624",
     "playwright-core": "1.66.1",
     "prettier": "3.10.3",

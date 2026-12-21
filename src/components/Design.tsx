@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Check, ChevronDown, ImagePlus, Palette, RotateCcw, Shapes, Trash2 } from 'lucide-react'
 import { blank, type Matrix } from '../features/qr-generator/model'
 import {
@@ -40,7 +40,7 @@ function ColorPicker({
   update: (hex: string) => void
 }) {
   const [draft, write] = useState(value)
-  useEffect(() => write(value), [value])
+  useLayoutEffect(() => write(value), [value])
   const invalid = !isHex(draft)
   return (
     <div className="picker">

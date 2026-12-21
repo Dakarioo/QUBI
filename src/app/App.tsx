@@ -4,11 +4,15 @@ import { currentPage } from './navigation'
 
 const Home = lazy(() => import('../pages/Home'))
 const Studio = lazy(() => import('../pages/Studio'))
+const Library = lazy(() => import('../pages/Library'))
+const Batch = lazy(() => import('../pages/Batch'))
 const FAQ = lazy(() => import('../pages/Info').then((m) => ({ default: m.FAQ })))
 const Privacy = lazy(() => import('../pages/Info').then((m) => ({ default: m.Privacy })))
 const routes = {
   '/': [Home, 'Générateur de QR codes gratuits'],
   '/studio': [Studio, 'QR Studio'],
+  '/library': [Library, 'Bibliothèque'],
+  '/batch': [Batch, 'Génération en masse'],
   '/faq': [FAQ, 'Questions fréquentes'],
   '/privacy': [Privacy, 'Confidentialité'],
 } as const

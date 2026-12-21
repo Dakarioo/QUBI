@@ -24,6 +24,7 @@ const states = {
 } as const
 
 type Props = ExportProps & {
+  children?: import('react').ReactNode
   reset: () => void
   retry: () => void
   edit: (d: boolean) => void
@@ -42,6 +43,7 @@ export function Preview({
   retry,
   edit,
   design,
+  children,
   ...props
 }: Props) {
   const { result, kind, review, style } = props
@@ -107,6 +109,7 @@ export function Preview({
         </div>
       )}
       <ExportPanel key={result ? 'generated' : 'empty'} {...props} />
+      {children}
       {result && (
         <button className="returnToForm" onClick={() => edit(false)}>
           <ArrowUp />

@@ -14,6 +14,6 @@ Dans [/studio](http://127.0.0.1:5180/studio), ouvrez **Contenu**, sélectionnez 
 
 **Généré** signale que la matrice existe. Attendez l’état de lecture. En cas de risque, augmentez le contraste ou la résolution. Un échec entraîne un aperçu de secours Classic pour les styles personnalisés. Le bouton **Appliquer Classic** confirme ce changement et relance le test. Un lecteur indisponible bloque le téléchargement et permet de réessayer.
 
-Téléchargez avant de quitter la page. Les réglages et le logo restent en mémoire, sans bibliothèque ni compte. Toute personne disposant du fichier peut accéder au contenu encodé.
+Téléchargez ou enregistrez volontairement dans la [bibliothèque](LIBRARY.md) avant de quitter la page. Le logo fait partie de la fiche enregistrée. La clé Wi-Fi doit être ressaisie. Toute personne disposant du fichier peut accéder au contenu encodé.
 
 [Styles](QR_STYLING.md) · [Logo](LOGO_SAFETY.md) · [Fichiers](EXPORT_PIPELINE.md) · [Tests](READABILITY_TESTS.md)
