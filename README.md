@@ -19,12 +19,12 @@ Les chemins ci-dessous partent de la racine locale en développement et de `/QUB
 | Adresse | Utilisation |
 | --- | --- |
 | `/` | Accueil BOLD, exemples, fonctionnement et sept formats |
-| `/studio` | Créer, personnaliser, vérifier et exporter un code |
+| `/studio/` | Créer, personnaliser, vérifier et exporter un code |
 | `/studio/?type=wifi` | Ouvrir directement le formulaire Wi-Fi vide |
-| `/library` | Sauvegarder, classer, rechercher et rouvrir les créations de ce navigateur |
-| `/batch` | Importer et corriger un CSV, générer des SVG ou PNG et télécharger un ZIP |
-| `/faq` | Huit réponses sur l’utilisation des codes statiques |
-| `/privacy` | Génération locale, fichiers, liens et données visibles au scan |
+| `/library/` | Sauvegarder, classer, rechercher et rouvrir les créations de ce navigateur |
+| `/batch/` | Importer et corriger un CSV, générer des SVG ou PNG et télécharger un ZIP |
+| `/faq/` | Huit réponses sur l’utilisation des codes statiques |
+| `/privacy/` | Génération locale, fichiers, liens et données visibles au scan |
 
 Le billet **QR de démo** de l’accueil ouvre le [dépôt GitHub officiel](https://github.com/Dakarioo/QUBI). Sa destination est fixe. Le Studio démarre avec un aperçu vide.
 

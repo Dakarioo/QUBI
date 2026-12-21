@@ -24,7 +24,7 @@ Le postbuild écrit six index et 404.html. Chaque route possède son propre titr
 
 ## Présentation GitHub
 
-Description proposée — Générateur de QR codes statiques personnalisables, avec bibliothèque locale, import CSV et exports PNG, SVG, PDF et ZIP.
+Description du dépôt — Générateur de QR codes statiques personnalisables, avec bibliothèque locale, import CSV et exports PNG, SVG, PDF et ZIP.
 
 Site — https://dakarioo.github.io/QUBI/
 

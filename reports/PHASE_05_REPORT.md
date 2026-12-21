@@ -4,7 +4,7 @@
 
 ## 1. Résumé exécutif
 
-Code préparé, build contrôlé et tests locaux réussis. Pages activé avec HTTPS. Vérification du déploiement en attente.
+**QUBI est en ligne sur [dakarioo.github.io/QUBI](https://dakarioo.github.io/QUBI/).** Le build local et les trois jobs GitHub Actions ont réussi. Les six pages répondent en HTTPS. Les parcours du produit hébergé ont réussi sur Chrome, Firefox et WebKit.
 
 ## 2. État initial du dépôt
 
@@ -50,13 +50,13 @@ Titres, descriptions, canonical, Open Graph et Twitter Cards dans chaque index. 
 
 ## 12. Présentation du dépôt GitHub
 
-README révisé avec lien, logo, signature, parcours, limites et commandes. Cinq [captures du produit](../docs/screenshots/) sur données fictives. Licences des dépendances distinctes. Aucune licence générale ajoutée. Valeurs About documentées dans [GitHub Pages](../docs/GITHUB_PAGES.md).
+README révisé avec lien, logo, signature, parcours, limites et commandes. Cinq [captures du produit](../docs/screenshots/) sur données fictives. Licences des dépendances distinctes. Aucune licence générale ajoutée. Description, lien du site et dix topics appliqués et relus via l’API GitHub. Valeurs About documentées dans [GitHub Pages](../docs/GITHUB_PAGES.md).
 
 ## 13. Performance
 
 Mesures locales Windows, Chrome 159, une passe avec d’autres tests en cours. Total de tous les fichiers JS de dist/assets, routes différées incluses, 518 733 octets bruts et 182 347 après gzip par fichier. CSS, 43 305 et 13 138 octets. L’accueil charge Home sans Studio.
 
-Du début de navigation au titre visible, polices prêtes et images décodées, 439 ms pour l’accueil, 368 ms pour Studio, 369 ms pour la bibliothèque et 359 ms pour Batch. Même contexte, cache partagé entre pages. Wi-Fi du clic à la relecture, 330 ms. Lot de 250 URL en SVG, 8,96 s jusqu’au ZIP de 4 304 235 octets. Restauration de 499 fiches en 48 ms et première miniature après rechargement en 862 ms. Ces mesures ponctuelles ne prédisent pas la latence publique.
+Du début de navigation au titre visible, polices prêtes et images décodées, 439 ms pour l’accueil, 368 ms pour Studio, 369 ms pour la bibliothèque et 359 ms pour Batch. Même contexte, cache partagé entre pages. Wi-Fi du clic à la relecture, 330 ms. Lot de 250 URL en SVG, 8,96 s jusqu’au ZIP de 4 304 235 octets. Restauration de 499 fiches en 48 ms et première miniature après rechargement en 862 ms. Sur le site public, avec le même protocole et un profil Chrome vierge, les temps observés sont respectivement de 790, 396, 487 et 485 ms. Les trois polices étaient disponibles sur chaque page. Génération et contrôle du Wi-Fi en 315 ms. Ces mesures ponctuelles ne constituent pas une garantie de performance.
 
 ## 14. Responsive
 
@@ -64,7 +64,7 @@ Contrôles de débordement à 320, 375, 390, 768, 1024, 1366 et 1440 px sur les 
 
 ## 15. Accessibilité
 
-Navigation clavier, lien d’évitement, focus des dialogues, accordéons, états de validation et mouvement réduit testés. Aucun signalement axe-core sur les vues Bibliothèque et Batch à 390 et 1440 px sous Chrome. Portée limitée à ces états et aux règles automatisées sélectionnées.
+Navigation clavier, lien d’évitement, focus des dialogues, accordéons, états de validation et mouvement réduit testés. Aucun signalement axe-core sur les six pages à 390 et 1440 px sous Chrome, en local puis sur le site hébergé, ainsi que sur les vues Bibliothèque et Batch remplies. Portée limitée à ces états et aux règles automatisées sélectionnées.
 
 ## 16. Tests de production
 
@@ -97,11 +97,26 @@ Les liens React et un sélecteur CSS supposaient une application à la racine. L
 
 ## 20. Publication et URL officielle
 
-Cible https://dakarioo.github.io/QUBI/. GitHub confirme la source workflow et HTTPS. Exécution distante et vérification publique en attente.
+**Publication confirmée le 21 décembre 2026.** La [première exécution](https://github.com/Dakarioo/QUBI/actions/runs/50786152747) a réussi sur Ubuntu et Node 24. Les trois jobs [build](https://github.com/Dakarioo/QUBI/actions/runs/50786152747/job/156724642084), [deploy](https://github.com/Dakarioo/QUBI/actions/runs/50786152747/job/156725749143) et [verify](https://github.com/Dakarioo/QUBI/actions/runs/50786152747/job/156725910072) sont terminés avec succès. Pages a été activé en mode workflow via l’API GitHub. L’environnement github-pages est limité à la branche main. HTTPS est imposé. L’hébergeur renvoie Strict-Transport-Security.
+
+| Adresse contrôlée | HTTP |
+| --- | --- |
+| [Accueil](https://dakarioo.github.io/QUBI/) | 200 |
+| [Studio](https://dakarioo.github.io/QUBI/studio/) et [Wi-Fi](https://dakarioo.github.io/QUBI/studio/?type=wifi) | 200 |
+| [Bibliothèque](https://dakarioo.github.io/QUBI/library/) | 200 |
+| [Batch Studio](https://dakarioo.github.io/QUBI/batch/) | 200 |
+| [FAQ](https://dakarioo.github.io/QUBI/faq/) | 200 |
+| [Confidentialité](https://dakarioo.github.io/QUBI/privacy/) | 200 |
+| sitemap.xml, robots.txt, favicon SVG et image de partage | 200 |
+| /QUBI/page-inconnue/ | 404 avec retour à l’accueil testé |
+
+Les 43 fichiers de dist ont été téléchargés et comparés octet par octet avec le build local. Tous sont identiques. Le test Chrome test:pages a réussi depuis le runner et depuis Windows sur l’URL hébergée.
+
+Les suites test:experience, test:creative et test:production ont aussi été exécutées sous Windows avec QUBI_TEST_URL réglée sur l’URL publique et les trois moteurs. Résultats positifs pour les sept présélections, le clavier, les largeurs, les six modèles, la personnalisation, les logos et les 96 fichiers créatifs relus. IndexedDB a été testé sur l’origine publique avec des profils isolés, y compris fermeture et réouverture sous Chrome, annulation de sauvegarde, collections, réédition par fragment, duplication, suppression, exclusion de la clé Wi-Fi et restauration JSON. Les ZIP issus du CSV et leurs manifestes ont été ouverts, les CRC contrôlés et 19 QR extraits relus. Aucun appel externe inattendu observé. Les traitements hors connexion ont commencé après le chargement des ressources. Le test de volume a été réservé au build local.
 
 ## 21. Git et GitHub
 
-Remote officiel https://github.com/Dakarioo/QUBI.git, branche main. Commit et push à confirmer.
+Remote officiel https://github.com/Dakarioo/QUBI.git, branche main. Le commit [7ac8af9](https://github.com/Dakarioo/QUBI/commit/7ac8af9775a591f87ccb90cbe16c26c96102d28a) a été poussé sans forçage, puis vérifié par git ls-remote. Aucun secret détecté dans les fichiers suivis. Aucun fichier dist ou profil de test versionné. Le [suivi documentaire](https://github.com/Dakarioo/QUBI/commits/main/reports/PHASE_05_REPORT.md) consigne les résultats de cette publication.
 
 ## 22. Limites connues
 
@@ -113,4 +128,4 @@ Conserver le fonctionnement autonome des QR et prévoir une analyse de confident
 
 ## 24. Verdict final
 
-Partiellement validée dans l’attente de la confirmation publique.
+**Phase 05 validée** pour le périmètre automatisé décrit. Build, publication, accès public et tests hébergés confirmés. Aucune intervention manuelle requise pour activer Pages. Les limites de la section 22 demeurent.
