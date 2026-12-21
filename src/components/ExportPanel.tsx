@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useLayoutEffect } from 'react'
 import { ChevronDown, Download, FileDown, AlertCircle, Check } from 'lucide-react'
 import {
   download,
@@ -9,41 +9,49 @@ import {
 } from '../features/qr-generator/exporters'
 import type { Kind, Matrix } from '../features/qr-generator/model'
 
+import type { Style } from '../features/qr-generator/style'
+import type { Review } from './useReadability'
 export type ExportProps = {
+  style: Style
+  review: Review | null
   pixels: Resolution
   setPixels: (size: Resolution) => void
   kind: Kind
   result: Matrix | null
 }
-export function ExportPanel({ pixels, setPixels, kind, result }: ExportProps) {
+export function ExportPanel({ pixels, setPixels, kind, result, style, review }: ExportProps) {
   const [notice, setNotice] = useState('')
   const [saving, setSaving] = useState(false)
   const [failed, setFailed] = useState(false)
-  const active = useRef(true)
-  useEffect(() => {
-    active.current = true
+  const version = useRef(0)
+  useLayoutEffect(() => {
+    setSaving(false)
+    setFailed(false)
+    if (result) setNotice('')
     return () => {
-      active.current = false
+      version.current++
     }
-  }, [])
+  }, [result, style, pixels])
+  const disabled = !review?.canvas || saving
   async function save(output: Output) {
-    if (!result || saving) return
+    if (!result || disabled) return
+    const active = version.current
     setSaving(true)
     setFailed(false)
     setNotice('Préparation…')
     try {
-      const file = await exportFile(result, kind, output)
-      if (active.current) {
+      const file = await exportFile(result, kind, output, style, review.canvas)
+      if (active === version.current) {
         download(file)
         setNotice('Téléchargement ' + output.format.toUpperCase() + ' demandé au navigateur.')
       }
     } catch {
-      if (active.current) {
+      if (active === version.current) {
         setNotice('')
         setFailed(true)
       }
     } finally {
-      if (active.current) setSaving(false)
+      if (active === version.current) setSaving(false)
     }
   }
 
@@ -71,13 +79,17 @@ export function ExportPanel({ pixels, setPixels, kind, result }: ExportProps) {
         </label>
       </div>
       <div className="formats">
-        <button disabled={!result || saving} onClick={() => save({ format: 'png', pixels })}>
+        <button disabled={disabled} onClick={() => save({ format: 'png', pixels })}>
           <Download />
           PNG
         </button>
-        <button disabled={!result || saving} onClick={() => save({ format: 'svg' })}>
+        <button disabled={disabled} onClick={() => save({ format: 'svg' })}>
           <FileDown />
           SVG
+        </button>
+        <button disabled={disabled} onClick={() => save({ format: 'pdf' })}>
+          <FileDown />
+          PDF
         </button>
       </div>
       <div role="status">
@@ -91,7 +103,7 @@ export function ExportPanel({ pixels, setPixels, kind, result }: ExportProps) {
       {failed && (
         <p className="error" role="alert">
           <AlertCircle />
-          Export impossible. Réessaie ou choisis l’autre format.
+          Export impossible. Réessaie ou choisis un autre format.
         </p>
       )}
     </div>

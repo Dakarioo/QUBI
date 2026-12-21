@@ -120,7 +120,7 @@ try {
       issues.push('Unexpected request')
   })
   await page.goto(url + 'studio', { waitUntil: 'networkidle' })
-  // Reader used by this test only, never shipped with QUBI.
+  // Separate jsQR instance to verify the downloaded files.
   await page.addScriptTag({ path: 'node_modules/jsqr/dist/jsQR.js' })
   for (const w of [320, 375, 390, 768, 920, 1024, 1366, 1440]) {
     await page.setViewportSize({ width: w, height: 850 })
@@ -131,7 +131,7 @@ try {
         w,
         'overflow ' + kind + ' ' + w,
       )
-      assert.equal(await page.locator('.formats button:disabled').count(), 2)
+      assert.equal(await page.locator('.formats button:disabled').count(), 3)
     }
   }
   await page.locator('.help').click()
@@ -161,7 +161,7 @@ try {
       else if (name === 'security') await page.selectOption('#field-security', value)
       else await page.fill('#field-' + name, value)
     }
-    assert.equal(await page.locator('.formats button:disabled').count(), 2)
+    assert.equal(await page.locator('.formats button:disabled').count(), 3)
     const size = [512, 1024, 2048][i % 3]
     await page.selectOption('.resolution select', String(size))
     await page.getByText('PNG · ' + size + ' px sélectionnés.').waitFor()
@@ -200,7 +200,7 @@ try {
   await page.locator('input[value=L]').check()
   await page.locator('[data-state=modified]').waitFor()
   assert.equal(await page.locator('.code').count(), 0)
-  assert.equal(await page.locator('.formats button:disabled').count(), 2)
+  assert.equal(await page.locator('.formats button:disabled').count(), 3)
   assert.deepEqual(
     await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie]),
     [0, 0, ''],

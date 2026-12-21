@@ -36,7 +36,7 @@ export function GeneratorForm({
   return (
     <form
       autoComplete="off"
-      className="panel editor"
+      className="editor"
       id="creation"
       aria-label="Créer un QR code"
       noValidate

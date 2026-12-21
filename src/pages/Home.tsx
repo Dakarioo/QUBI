@@ -120,7 +120,7 @@ const promises = [
   [UserRoundCheck, 'Sans inscription'],
   [LockKeyhole, 'Génération locale'],
   [Forever, 'Sans expiration'],
-  [FileDown, 'PNG & SVG'],
+  [FileDown, 'PNG · SVG · PDF'],
 ] as const
 function Ribbon() {
   return (
@@ -169,8 +169,8 @@ function Intro() {
           <FileDown />
           <h3>Prêt à partager.</h3>
           <p>
-            Choisis le PNG pour une image ou le SVG pour une impression nette, de la carte de visite à
-            l’affiche.
+            Choisis tes couleurs, tes formes et ton logo. Vérifie le résultat dans le Studio avant de
+            l’imprimer.
           </p>
         </div>
       </div>
@@ -191,7 +191,7 @@ const steps = [
   [
     Download,
     'Télécharge et utilise-le.',
-    'Exporte en PNG ou SVG. Teste le résultat avant de le partager ou de l’imprimer.',
+    'Exporte en PNG, SVG ou PDF. Teste le résultat avant de le partager ou de l’imprimer.',
   ],
 ] as const
 function Steps() {

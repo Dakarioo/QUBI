@@ -32,5 +32,7 @@ export type Matrix = Readonly<{
   version: number
   level: Level
   cells: Uint8Array
+  reserved: Uint8Array
+  payload: Uint8Array
 }>
 export type Generation = { ok: true; matrix: Matrix } | { ok: false; issues: Issues }

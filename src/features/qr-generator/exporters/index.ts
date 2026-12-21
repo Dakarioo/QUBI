@@ -1,41 +1,34 @@
 import type { Kind, Matrix } from '../model'
-import { darkRuns, rasterLayout, svgSource } from '../services/render'
+import { compose, raster, serialize } from '../services/render'
+import { classic, type Style } from '../style'
+import { pdf } from './pdf'
 
 export const sizes = [512, 1024, 2048] as const
 export type Resolution = (typeof sizes)[number]
-export type Output = { format: 'svg' } | { format: 'png'; pixels: Resolution }
+export type Output = { format: 'svg' } | { format: 'pdf' } | { format: 'png'; pixels: Resolution }
 
-export function pngBlob(matrix: Matrix, pixels: Resolution): Promise<Blob> {
-  const { scale, offset } = rasterLayout(matrix, pixels)
-  const canvas = document.createElement('canvas')
-  canvas.width = canvas.height = pixels
-  const ctx = canvas.getContext('2d')
-  if (!ctx) throw Error('Canvas indisponible')
-  ctx.fillStyle = '#fff'
-  ctx.fillRect(0, 0, pixels, pixels)
-  ctx.fillStyle = '#000'
-  darkRuns(matrix, (x, y, width) =>
-    ctx.fillRect(offset + x * scale, offset + y * scale, width * scale, scale),
+export async function exportFile(
+  matrix: Matrix,
+  kind: Kind,
+  output: Output,
+  style: Style = classic,
+  verified?: HTMLCanvasElement,
+) {
+  const scene = compose(matrix, style)
+  const name = 'qubi-' + kind + '-' + matrix.level.toLowerCase()
+  if (output.format === 'pdf') return { name: name + '.pdf', blob: await pdf(scene) }
+  if (output.format === 'svg')
+    return {
+      name: name + '.svg',
+      blob: new Blob([serialize(scene)], { type: 'image/svg+xml;charset=utf-8' }),
+    }
+  const canvas =
+    verified ?? (await raster(matrix, serialize(scene), output.pixels, style.colors.paper)).canvas
+  if (canvas.width !== output.pixels) throw Error('Résolution incorrecte')
+  const blob = await new Promise<Blob>((resolve, reject) =>
+    canvas.toBlob((b) => (b ? resolve(b) : reject(Error('PNG indisponible'))), 'image/png'),
   )
-  return new Promise((resolve, reject) =>
-    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(Error('PNG indisponible'))), 'image/png'),
-  )
-}
-
-export async function exportFile(matrix: Matrix, kind: Kind, output: Output) {
-  const svg = output.format === 'svg'
-  const blob = svg
-    ? new Blob([svgSource(matrix)], { type: 'image/svg+xml;charset=utf-8' })
-    : await pngBlob(matrix, output.pixels)
-  return {
-    blob,
-    name:
-      'qubi-' +
-      kind +
-      '-' +
-      matrix.level.toLowerCase() +
-      (svg ? '.svg' : '-' + output.pixels + 'px.png'),
-  }
+  return { name: name + '-' + output.pixels + 'px.png', blob }
 }
 
 export function download(file: { blob: Blob; name: string }) {

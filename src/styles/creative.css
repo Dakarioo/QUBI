@@ -1,0 +1,429 @@
+.switcher,
+.designHead,
+.design summary,
+.shapeList,
+.sizes,
+.uploadLine,
+.upload,
+.picker > div,
+.diagnostic b {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.switcher {
+  background: var(--bone);
+  padding: 8px;
+  border-bottom: var(--line);
+  border-radius: 12px 12px 0 0;
+}
+.switcher button {
+  flex: 1;
+  min-height: 44px;
+  font: 700 18px var(--heading);
+  gap: 8px;
+  border-radius: 7px;
+  transition: background var(--fast);
+}
+.switcher [aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--lime);
+}
+#designButton {
+  scroll-margin: 20px;
+}
+.design {
+  padding: clamp(20px, 2.1vw, 32px);
+  animation: enter var(--entry) var(--ease);
+}
+.designHead {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.subtle,
+.first {
+  gap: 7px;
+  min-height: 40px;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.subtle svg {
+  width: 16px;
+}
+.first {
+  margin: 12px auto 0;
+  padding-inline: 16px;
+}
+.gallery,
+.paletteList,
+.pickers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.gallery button,
+.paletteList button,
+.shapeList button,
+.sizes button,
+.upload,
+.customize,
+.mini {
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-weight: 650;
+  gap: 7px;
+  min-height: 44px;
+  cursor: pointer;
+  transition:
+    box-shadow var(--fast),
+    background var(--fast);
+}
+.design button[aria-pressed='true'] {
+  background: var(--lime);
+  box-shadow: var(--small-shadow);
+}
+.design button[aria-pressed='true']:not(.gallery button):after {
+  content: '✓';
+  font-weight: bold;
+}
+.gallery button,
+.paletteList button,
+.shapeList button {
+  flex-direction: column;
+  padding-bottom: 8px;
+  font-size: 13px;
+}
+.gallery span {
+  border-radius: 8px 8px 0 0;
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  border-bottom: var(--line);
+}
+.gallery img {
+  width: min(90%, 94px);
+}
+.gallery svg {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  stroke-width: 3px;
+  background: var(--ink);
+  color: var(--lime);
+  border-radius: 50%;
+  padding: 2px;
+}
+.design details {
+  border-top: var(--line);
+  scroll-margin-top: 12px;
+}
+.design details[open] {
+  padding-bottom: 14px;
+}
+.design summary {
+  font: 700 19px var(--heading);
+  cursor: pointer;
+  min-height: 58px;
+  letter-spacing: -0.03em;
+}
+.design summary::-webkit-details-marker {
+  display: none;
+}
+.design summary svg:last-child {
+  margin-left: auto;
+  transition: transform var(--fast);
+}
+.design [open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.design details:last-child:not([open]) {
+  margin-bottom: -10px;
+}
+.paletteList button,
+.shapeList button {
+  padding: 9px 5px;
+  position: relative;
+}
+.paletteList button:after,
+.shapeList button:after {
+  position: absolute;
+  right: 4px;
+  top: 0;
+  background: var(--lime);
+  border-radius: 10px;
+}
+.paletteList span {
+  display: flex;
+  width: 80%;
+  height: 24px;
+  border: 1px solid;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.paletteList i {
+  flex: 1;
+}
+.pickers {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 8px;
+}
+.picker b,
+.shapeControls b {
+  font-size: 14px;
+}
+.picker > div {
+  margin-top: 5px;
+  border: var(--line);
+  border-radius: 8px;
+  padding: 3px 6px;
+}
+.picker input {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  background: none;
+  font: 500 16px var(--mono);
+  height: 44px;
+}
+.picker input[type='color'] {
+  width: 46px;
+  flex: none;
+  cursor: pointer;
+  padding: 0;
+}
+.picker small {
+  color: var(--error);
+}
+.shapeList,
+.sizes {
+  margin: 8px 0 16px;
+  flex-wrap: wrap;
+}
+.shapeList button {
+  flex: 1 0 74px;
+  font-size: 12px;
+}
+.shapeList svg {
+  width: 26px;
+  height: 26px;
+}
+.logoTools {
+  display: grid;
+  gap: 12px;
+}
+.uploadLine img {
+  width: 60px;
+}
+.upload,
+.sizes button,
+.customize {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.upload {
+  position: relative;
+  background: var(--lime);
+  overflow: hidden;
+}
+.upload input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.upload:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.logoTools .subtle {
+  justify-self: start;
+}
+.sizes {
+  margin: 0;
+}
+.diagnostic {
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--ink);
+  font-size: 14px;
+  background: var(--bone);
+}
+.diagnostic p {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.diagnostic[data-review='verified'] b {
+  color: var(--success);
+}
+.diagnostic:not([data-review='verified'], [data-review='pending']) b {
+  color: var(--error);
+}
+.previewText strong {
+  font: 700 17px var(--heading);
+}
+.customize {
+  font: 650 14px var(--body);
+  margin-top: 6px;
+  min-height: 40px;
+  box-shadow: var(--small-shadow);
+}
+.mini {
+  display: none;
+}
+@media (hover: hover) {
+  .design button[aria-pressed='false']:hover,
+  .upload:hover,
+  .customize:hover {
+    box-shadow: var(--small-shadow);
+    background: var(--bone);
+  }
+  .design summary:hover,
+  .subtle:hover {
+    color: var(--focus);
+  }
+}
+@media (max-width: 1100px) {
+  .formats {
+    gap: 7px;
+  }
+  .formats button {
+    gap: 4px;
+    font-size: 15px;
+  }
+  .formats svg {
+    width: 16px;
+  }
+}
+@media (min-width: 901px) {
+  .ready.canvas {
+    padding-block: 16px;
+  }
+  .ready .code {
+    width: min(100%, clamp(180px, 29vh, 268px));
+  }
+  .preview:has(.ready) .export {
+    padding-block: 16px 21px;
+  }
+}
+@media (max-width: 900px) {
+  .mini {
+    position: sticky;
+    top: var(--head);
+    z-index: 2;
+    display: flex;
+    border: 0;
+    border-bottom: var(--line);
+    border-radius: 0;
+    background: var(--lime);
+    padding: 8px;
+    gap: 14px;
+    min-height: 122px;
+    width: 100%;
+    text-align: left;
+    font-size: 14px;
+  }
+  .mini img {
+    aspect-ratio: 1;
+    width: min(36%, 104px);
+    border: 1px solid;
+  }
+  .mini svg {
+    width: 14px;
+    vertical-align: middle;
+  }
+  .mini small {
+    display: block;
+    font-weight: 500;
+    margin: 2px 0 5px;
+  }
+  .design :is(button, input, summary) {
+    scroll-margin-top: 134px;
+  }
+  .diagnostic {
+    padding: 14px 18px;
+  }
+}
+@media (max-width: 540px) {
+  .intro {
+    grid-template-columns: 1fr auto;
+  }
+  .intro h1 {
+    font-size: clamp(26px, 7vw, 37px);
+  }
+  .intro .help {
+    font-size: 0;
+    min-height: 44px;
+    width: 44px;
+    gap: 0;
+    padding: 8px;
+  }
+  .intro .help svg {
+    display: block;
+  }
+  .design {
+    padding: 16px;
+  }
+  .gallery,
+  .paletteList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .gallery img {
+    width: 76px;
+  }
+  .gallery button,
+  .paletteList button {
+    font-size: 12px;
+  }
+  .picker > div {
+    gap: 4px;
+  }
+  .picker input[type='color'] {
+    width: 36px;
+  }
+  .switcher button {
+    font-size: 16px;
+  }
+  .switcher svg {
+    width: 17px;
+  }
+  .shapeList button {
+    flex-basis: 28%;
+  }
+}
+@media (max-width: 430px) {
+  .pickers {
+    grid-template-columns: 1fr;
+  }
+  .picker {
+    display: grid;
+    grid-template-columns: 1fr 1.65fr;
+    align-items: center;
+  }
+  .picker small {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 370px) {
+  .formats button svg {
+    display: none;
+  }
+  .picker {
+    display: block;
+  }
+  .mini {
+    gap: 6px;
+    font-size: 13px;
+  }
+}
+@media (max-height: 520px) {
+  .mini {
+    position: static;
+  }
+}

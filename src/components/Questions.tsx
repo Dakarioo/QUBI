@@ -6,7 +6,7 @@ const faq = [
   ],
   [
     'QUBI est-il gratuit ?',
-    'Oui. La création de QR codes statiques et les téléchargements en PNG et SVG sont gratuits. Tu peux conserver et réutiliser tes fichiers.',
+    'Oui. La création de QR codes statiques et les téléchargements en PNG, SVG et PDF sont gratuits. Tu peux conserver et réutiliser tes fichiers.',
   ],
   [
     'Faut-il créer un compte ?',
@@ -30,7 +30,7 @@ const faq = [
   ],
   [
     'Quel format choisir pour imprimer ?',
-    'Le SVG garde ses contours nets quand tu changes de taille. Si ton logiciel exige une image, utilise le PNG en 2 048 px. Conserve la marge blanche et vérifie une impression à taille réelle avec ton téléphone.',
+    'Le PDF centre le code sur une page carrée. Le SVG garde ses contours nets quand tu changes de taille. Si ton logiciel exige une image, utilise le PNG en 2 048 px. Conserve la marge unie et vérifie une impression à taille réelle avec ton téléphone.',
   ],
 ]
 export function Questions() {

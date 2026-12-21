@@ -372,8 +372,8 @@ h3 {
   width: 15px;
 }
 .formats {
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
 }
 .formats button {
   background: var(--paper);
@@ -723,17 +723,17 @@ dialog.guide[open] {
 }
 
 @media (min-width: 901px) {
-  .studio:has(.fields.url) .preview {
+  .studio:has(.fields.url):not(:has(.ready)) .preview {
     align-self: stretch;
     display: flex;
     flex-direction: column;
   }
-  .studio:has(.fields.url) .canvas {
+  .studio:has(.fields.url):not(:has(.ready)) .canvas {
     flex: 1;
     display: flex;
     flex-direction: column;
   }
-  .studio:has(.fields.url) .display {
+  .studio:has(.fields.url):not(:has(.ready)) .display {
     flex: 1;
     min-height: 0;
   }

@@ -35,8 +35,12 @@ export function Guide({ topic, close }: { topic: Topic; close: () => void }) {
               <li>Choisis le contenu et remplis les champs.</li>
               <li>Conserve la correction M pour un usage courant. Clique sur « Générer le QR code ».</li>
               <li>
-                Choisis le PNG pour une image ou le SVG pour une mise à l’échelle sans perte. Teste le
-                résultat avant impression.
+                Ouvre Design pour choisir un modèle, tes couleurs et un logo. Le niveau H offre plus de
+                correction si tu ajoutes une image.
+              </li>
+              <li>
+                Attends le test local, puis choisis PNG, SVG ou PDF. Vérifie le résultat avant
+                impression.
               </li>
             </ol>
             <p>

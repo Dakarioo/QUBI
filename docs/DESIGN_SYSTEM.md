@@ -14,7 +14,7 @@ Modifier les valeurs partagées dans [tokens.css](../src/styles/tokens.css). Les
 | Matière | --line, --radius, --small-shadow, --shadow, --big-shadow | Filet de 2 px, rayon courant de 10 px et ombres de 3, 4 ou 7 px |
 | Mouvement | --fast, --entry, --ease, --travel, --press | Durées, courbe, distance d’entrée et pression |
 
-Le fond clair accueille des textes en encre. Réserver le texte blanc sur bleu au grand titre de clôture. Les QR restent noirs sur blanc. Le bleu du contour de focus est plus sombre que le bleu décoratif. Préserver la coche des sélections même en cas de changement de couleur.
+Le fond clair accueille des textes en encre. Réserver le texte blanc sur bleu au grand titre de clôture. Classic est noir sur blanc. Les couleurs choisies pour le QR restent à l’intérieur de la composition. Le bleu du contour de focus est plus sombre que le bleu décoratif. Préserver la coche des sélections même en cas de changement de couleur.
 
 ## Composants et états
 
@@ -23,19 +23,22 @@ Le fond clair accueille des textes en encre. Réserver le texte blanc sur bleu a
 - **GeneratorForm** associe deux groupes de boutons radio natifs à des légendes. Les flèches changent la sélection. Les icônes et les noms viennent de formats.ts. Un changement de type efface le brouillon, y compris les clés Wi-Fi. Le niveau et la résolution sont indépendants du type.
 - **ContentFields** relie chaque champ, son libellé et ses indications. Les erreurs utilisent aria-invalid, aria-describedby et une alerte textuelle. Après envoi, le premier champ invalide ou le message général reçoit le focus une fois le rendu React effectué.
 - **Guide** présente l’aide et les niveaux de correction dans une boîte de dialogue native. Les taux décrivent les mots de code récupérables.
-- **Preview** présente le type et le niveau. En attente, la mascotte invite à créer un code. Pendant la génération, le bouton est désactivé et signale son activité. Une erreur affiche « À corriger ». La réussite affiche « Prêt », la matrice et sa taille. Une modification du contenu ou du niveau retire immédiatement le QR et affiche « Modifié » jusqu’à la prochaine génération.
-- **ExportPanel** accepte les mêmes matrices que l’aperçu. Le sélecteur PNG change la taille sans invalider la matrice. Une demande en cours verrouille les boutons. Un message annonce la demande de téléchargement au navigateur. Le système reste responsable du fichier enregistré. En cas d’échec, proposer une nouvelle tentative.
+- **Preview** présente le type et le niveau. En attente, la mascotte invite à créer un code. Pendant la génération, le bouton est désactivé et signale son activité. Une erreur affiche « À corriger ». La réussite affiche « Généré », la matrice et sa taille. Une modification du contenu ou du niveau retire immédiatement le QR et affiche « Modifié » jusqu’à la prochaine génération.
+- **ExportPanel** accepte la composition vérifiée de l’aperçu. Le sélecteur PNG change la taille sans invalider la matrice. Une demande en cours verrouille les boutons. Un message annonce la demande de téléchargement au navigateur. Le système reste responsable du fichier enregistré. En cas d’échec, proposer une nouvelle tentative.
+
+- **Design** présente six miniatures à contenu fixe. Les boutons Contenu et Design ainsi que les sélections annoncent leur état avec aria-pressed. Les trois panneaux repliables natifs exposent couleurs, formes et logo. Une coche accompagne la sélection. Les couleurs de l’interface restent indépendantes du modèle.
+- **Diagnostic** associe un pictogramme, un libellé et une explication dans une région de statut. Le badge Généré indique seulement la présence de la matrice. Voir [les règles d’export](READABILITY_TESTS.md).
 
 ## Seuils de mise en page
 
-Les requêtes CSS utilisent les seuils directement. Les comportements JS correspondants sont limités à la fermeture du menu large dans Site et au transfert de focus dans Studio.
+Les requêtes CSS utilisent les seuils directement. Les comportements JS correspondants sont limités à la fermeture du menu large dans Site et à la gestion du focus et du défilement dans le Studio.
 
 | Largeur | Comportement |
 | --- | --- |
 | Plus de 1 140 px | Accueil et Studio en deux colonnes. Aperçu aligné sur le formulaire URL |
 | Jusqu’à 1 140 px | Espacements condensés. Ajustement du billet à 1 024 px |
 | 901 à 980 px | Sélecteur sur deux rangées dans la colonne de création |
-| Jusqu’à 900 px | Aperçu sous le formulaire. Après génération, défilement vers le résultat et retour explicite au premier champ |
+| Jusqu’à 900 px | Aperçu sous le formulaire. Après génération, défilement vers le résultat et retour explicite au premier champ. En Design, une miniature mène aux exports et reste visible au défilement au-dessus de 520 px de hauteur |
 | Jusqu’à 860 px | Menu modal, accueil empilé, étapes verticales, pages d’information sur une colonne |
 | Jusqu’à 670 px | Sept catégories en groupes de quatre et trois. Champs appariés empilés, résolution plus facile à toucher |
 | Jusqu’à 540 px | Accroche alignée à gauche, actions côte à côte, billet proportionnel à son conteneur |

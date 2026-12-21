@@ -34,8 +34,9 @@ export function Privacy() {
       <div className="privacyCopy">
         <h2>Dans ton navigateur</h2>
         <p>
-          Le Studio encode tes données et crée les fichiers PNG et SVG sur ton appareil. Aucun compte
-          n’est nécessaire. Les champs ne sont envoyés à aucun serveur de génération.
+          Le Studio encode tes données et crée les fichiers PNG, SVG et PDF sur ton appareil. Les logos
+          importés sont traités localement, sans envoi ni sauvegarde automatique. Aucun compte n’est
+          nécessaire. Les champs ne sont envoyés à aucun serveur de génération.
         </p>
         <h2>Ce qui reste sur ton appareil</h2>
         <p>

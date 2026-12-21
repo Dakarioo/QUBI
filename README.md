@@ -11,7 +11,7 @@ QUBI crée des QR codes statiques dans le navigateur, sans inscription. Par exem
 | Adresse | Utilisation |
 | --- | --- |
 | `/` | Accueil BOLD, exemples, fonctionnement et sept formats |
-| `/studio` | Créer, vérifier et exporter un code |
+| `/studio` | Créer, personnaliser, vérifier et exporter un code |
 | `/studio?type=wifi` | Ouvrir directement le formulaire Wi-Fi vide |
 | `/faq` | Huit réponses sur l’utilisation des codes statiques |
 | `/privacy` | Génération locale, fichiers, liens et données visibles au scan |
@@ -22,8 +22,10 @@ Le billet **QR de démo** de l’accueil ouvre le [dépôt GitHub officiel](http
 
 1. Ouvrez le QR Studio. Choisissez URL, texte, e-mail, téléphone, SMS, Wi-Fi ou contact vCard.
 2. Remplissez le formulaire. Le niveau de correction M convient aux usages courants.
-3. Cliquez sur **Générer le QR code**. Après une modification, générez à nouveau pour réactiver les téléchargements.
-4. Utilisez PNG à 512, 1 024 ou 2 048 px pour une image, ou SVG pour le vectoriel. Conservez la bordure blanche et testez un exemplaire à sa taille finale avant diffusion.
+3. Cliquez sur **Générer le QR code**. Après une modification du contenu ou du niveau, générez à nouveau pour réactiver les téléchargements.
+4. Ouvrez **Design**. Choisissez un modèle, modifiez les couleurs, modules et repères, puis ajoutez éventuellement un logo local. Les réglages graphiques conservent la matrice.
+5. Attendez la relecture. En cas d’échec, corrigez le design ou appliquez Classic. Un test indisponible bloque aussi les exports.
+6. Choisissez PNG à 512, 1 024 ou 2 048 px, SVG vectoriel ou PDF sur une page carrée. Conservez la marge unie. Vérifiez le fichier à taille réelle avec les appareils visés.
 
 Le changement de catégorie efface la saisie précédente. Un QR peut révéler toutes les informations qu’il contient, y compris le mot de passe Wi-Fi. Partagez-le uniquement avec ses destinataires.
 
@@ -51,11 +53,12 @@ Ouvrez [l’accueil](http://127.0.0.1:5180/) ou [le Studio](http://127.0.0.1:518
 | `npm run preview` | Sert localement dist sur le port 4180 par défaut |
 | `npm run test:browser` | Après build, démarre un serveur temporaire sur 4192, teste le rendu et décode les exports avec Chrome et jsQR |
 | `npm run test:experience` | Après build, vérifie les pages, les liens, le clavier et le décodage de la démo sur le port 4193 |
+| `npm run test:creative` | Décode les fichiers personnalisés sous Chrome, Firefox et WebKit sur le port 4194. Ajouter `-- chrome` pour Chrome seul |
 | `npm run format` | Formate les sources et tests avec Prettier |
 
 Pour reproduire la validation, lancer dans l’ordre `npm run typecheck`, `npm test`, `npm run build`, `npm run test:browser` et `npm run test:experience`. Ne pas modifier le build pendant ce test. Le canal Playwright par défaut est chrome. La variable facultative QUBI_BROWSER permet de choisir un autre canal Chromium installé. La variable facultative QUBI_TEST_PORT change le port du test de parcours. Aucun linter séparé n’est configuré.
 
-Pour vérifier également Firefox et WebKit, installer leurs binaires de test avec `node node_modules/playwright-core/cli.js install firefox webkit`, puis lancer `npm run test:experience -- chrome firefox webkit`. WebKit sous Windows ne reproduit pas toutes les préférences clavier de Safari.
+Pour vérifier également Firefox et WebKit, installer leurs binaires de test avec `node node_modules/playwright-core/cli.js install firefox webkit`, puis lancer `npm run test:experience -- chrome firefox webkit` et `npm run test:creative`. WebKit sous Windows ne reproduit pas toutes les préférences clavier de Safari.
 
 ## Organisation
 
@@ -77,7 +80,9 @@ Un lecteur, un système d’exploitation ou un gestionnaire de mots de passe peu
 
 [Architecture](docs/ARCHITECTURE.md) · [Moteur QR](docs/QR_ENGINE.md) · [Formats](docs/ENCODING_FORMATS.md) · [BOLD V2](docs/DESIGN_INTEGRATION.md) · [Système de design](docs/DESIGN_SYSTEM.md) · [Phase 01](reports/PHASE_01_REPORT.md) · [Phase 02](reports/PHASE_02_REPORT.md)
 
-La [feuille de route](docs/ROADMAP.md) réserve la personnalisation, la bibliothèque, le déploiement et les services dynamiques aux prochaines phases.
+[Creative Studio](docs/CREATIVE_STUDIO.md) · [Styles](docs/QR_STYLING.md) · [Logos](docs/LOGO_SAFETY.md) · [Exports](docs/EXPORT_PIPELINE.md) · [Lisibilité](docs/READABILITY_TESTS.md) · [Phase 03](reports/PHASE_03_REPORT.md)
+
+La [feuille de route](docs/ROADMAP.md) réserve la bibliothèque, le déploiement et les services dynamiques aux prochaines phases.
 
 ## Licences
 

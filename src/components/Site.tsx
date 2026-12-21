@@ -128,7 +128,7 @@ export function Footer() {
           </nav>
         </div>
         <div className="footBottom">
-          <span>QR statiques · Génération locale · PNG et SVG</span>
+          <span>QR statiques · Génération locale · PNG, SVG et PDF</span>
           <a href={repo} rel="noreferrer">
             GitHub <ArrowUpRight />
           </a>

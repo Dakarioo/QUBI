@@ -45,7 +45,17 @@ export function generate(data: Draft, level: Level): Generation {
     const { modules, version } = QRCode.create([{ mode: 'byte', data: bytes }], {
       errorCorrectionLevel: level,
     })
-    return { ok: true, matrix: { size: modules.size, cells: modules.data, version, level } }
+    return {
+      ok: true,
+      matrix: {
+        size: modules.size,
+        cells: modules.data,
+        reserved: modules.reservedBit,
+        payload: bytes,
+        version,
+        level,
+      },
+    }
   } catch {
     return { ok: false, issues: { form: 'Génération impossible. Vérifiez le contenu et réessayez.' } }
   }
